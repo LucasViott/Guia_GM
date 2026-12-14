@@ -73,9 +73,16 @@ export default function App() {
     }
   }, [isDarkMode]);
 
-  // Dynamic values saved in state/localStorage
+  // Dados da ligação: guardados apenas na sessão da aba (sessionStorage).
+  // São apagados ao fechar a aba/navegador, evitando reter dados pessoais de clientes (LGPD).
   const [dynamicVars, setDynamicVars] = useState<DynamicVars>(() => {
-    const saved = localStorage.getItem('gm_dynamic_vars');
+    // Remove dados antigos que versões anteriores gravavam de forma permanente (localStorage)
+    try {
+      localStorage.removeItem('gm_dynamic_vars');
+    } catch (e) {
+      // ignora navegadores com armazenamento bloqueado
+    }
+    const saved = sessionStorage.getItem('gm_dynamic_vars');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -88,7 +95,7 @@ export default function App() {
 
   // Persist variables
   useEffect(() => {
-    localStorage.setItem('gm_dynamic_vars', JSON.stringify(dynamicVars));
+    sessionStorage.setItem('gm_dynamic_vars', JSON.stringify(dynamicVars));
   }, [dynamicVars]);
 
   // Toast auto-clear
@@ -360,11 +367,6 @@ export default function App() {
               <SearchResultsView
                 query={searchQuery}
                 onClear={() => setSearchQuery('')}
-                onNavigateToTab={(tab, stageId) => {
-                  setActiveTab(tab);
-                  if (stageId) setActiveStage(stageId);
-                  setSearchQuery('');
-                }}
               />
             ) : (
               <>
@@ -374,6 +376,7 @@ export default function App() {
                     activeStage={activeStage}
                     onSelectStage={(st) => setActiveStage(st)}
                     onToast={showToast}
+                    onResetCall={() => setDynamicVars(initialDynamicVars)}
                   />
                 )}
 

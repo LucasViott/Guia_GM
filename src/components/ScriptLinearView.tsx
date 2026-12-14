@@ -26,13 +26,15 @@ interface ScriptLinearViewProps {
   activeStage: number;
   onSelectStage: (stage: number) => void;
   onToast: (msg: string) => void;
+  onResetCall?: () => void;
 }
 
 export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
   vars,
   activeStage,
   onSelectStage,
-  onToast
+  onToast,
+  onResetCall
 }) => {
   // Modalidade de Atendimento: Ativo, Receptivo ou Preventivo
   const [modalidadeAtendimento, setModalidadeAtendimento] = useState<'ativo' | 'receptivo' | 'preventivo'>('ativo');
@@ -213,7 +215,7 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                   Etapa 1.2 · Confirmação dos Dados Cadastrais
                 </span>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
-                  Atualização Cadastral (Telefone & E-mail Obrigatórios · Endereço Facultativo)
+                  Atualização Obrigatória em 100% dos Contatos
                 </h3>
               </div>
             </div>
@@ -222,7 +224,6 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
               <div className="lg:col-span-8">
                 <SpeechCard
                   speech={`Para mantermos seu cadastro protegido e garantir o envio correto de segundas vias e comprovantes, vamos confirmar seus dados: seu e-mail cadastrado continua sendo ${vars.emailCliente}? Este telefone ${vars.telefoneCliente} possui WhatsApp ativo para receber o código de barras e o boleto em PDF? Gostaria de adicionar outro número para recados?`}
-                  note="A confirmação de endereço passou a não ser obrigatória pela diretriz operacional. Mantenha o foco em validar Telefone (WhatsApp) e E-mail ativo para envio do boleto."
                   onCopySuccess={() => onToast('Fala cadastral copiada!')}
                 />
               </div>
@@ -232,12 +233,12 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                     title: 'Atualização Cadastral',
                     badge: '-2 Pts',
                     type: 'warning',
-                    pointsDeduction: '-2 pontos se omitir telefone/e-mail',
+                    pointsDeduction: '-2 pontos por omissão',
                     items: [
-                      '1. Telefone válido com WhatsApp (Obrigatório)',
-                      '2. E-mail ativo para envio do boleto/PDF (Obrigatório)',
-                      '3. Endereço completo com CEP (Facultativo / Não Obrigatório)',
-                      '*Nota: Não confirmar endereço NÃO desconta pontos na monitoria.'
+                      'Obrigatório em 100% dos contatos:',
+                      '1. Endereço completo com CEP',
+                      '2. Telefone válido com WhatsApp',
+                      '3. E-mail ativo para envio do PDF protegido'
                     ]
                   }}
                 />
@@ -413,8 +414,7 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div className="lg:col-span-8">
                 <SpeechCard
-                  speech={`Sr.(a) ${vars.nomeCliente}, entramos em contato referente ao seu contrato de financiamento com a GM Financial. Identificamos atraso de ${vars.diasAtraso} dias na(s) parcela(s) de número ${vars.parcelasAtraso}, com vencimento original desde ${vars.vencimentoOriginal}, totalizando o valor atualizado com encargos de R$ ${vars.valorAtualizado}. Podemos realizar o envio para pagamento hoje no seu E-mail?`}
-                  note="Na apresentação da dívida NÃO é necessário verbalizar dados do veículo (marca/modelo/placa). A pergunta final padrão é: 'Podemos realizar o envio para pagamento hoje no seu E-mail?'"
+                  speech={`Sr.(a) ${vars.nomeCliente}, entramos em contato referente ao financiamento do seu veículo ${vars.modeloVeiculo}. Identificamos atraso de ${vars.diasAtraso} dias na(s) parcela(s) de número ${vars.parcelasAtraso}, com vencimento original desde ${vars.vencimentoOriginal}, totalizando o valor atualizado com encargos de R$ ${vars.valorAtualizado}. O(a) senhor(a) confirma se esta(s) parcela(s) já foi(foram) paga(s)?`}
                   onCopySuccess={() => onToast('Fala da apresentação do débito copiada!')}
                 />
               </div>
@@ -428,9 +428,7 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                     items: [
                       'Verbalizar números das parcelas em aberto (-2 pts).',
                       'Informar dia e mês da mais antiga + dias de atraso (-2 pts).',
-                      'Verbalizar valor atualizado com juros e multas (-3 pts).',
-                      'Dados do veículo NÃO são verbalizados na cobrança.',
-                      'Finalizar perguntando: "Podemos realizar o envio para pagamento hoje no seu E-mail?"'
+                      'Verbalizar valor atualizado com juros e multas (-3 pts).'
                     ]
                   }}
                 />
@@ -453,7 +451,7 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                 >
                   <div className="text-xs font-bold text-slate-800">Afirma que Já Pagou</div>
                   <div className="text-[11px] text-slate-500 mt-1">
-                    Verificar prazo de compensação (D+2) ou evidência de fraude.
+                    Verificar prazo de compensação (D+2) ou comprovante.
                   </div>
                 </button>
 
@@ -504,22 +502,20 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                 <div className="mt-4 p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 grid grid-cols-1 lg:grid-cols-12 gap-4">
                   <div className="lg:col-span-8">
                     <SpeechCard
-                      label="Procedimento: Cliente Alega Pagamento / Suspeita de Fraude"
-                      speech={`Pode me confirmar a data em que o pagamento foi realizado e o valor exato pago?\n\n• Se pago há menos de 2 dias úteis: O prazo bancário de compensação é de até 48h úteis. Agradeça e aguarde a baixa sistêmica.\n• Se pago há mais de 2 dias úteis ou Suspeita de Fraude/Golpe: Solicite o envio imediato do comprovante autenticado e da cópia do boleto para os e-mails oficiais de evidências:\n  - Bulgarelli Advogados: atendimento.gmac@bulgarellidig.com.br\n  - CAC GM Financial: documentos.cac@central.gmfinancial.com\n\nNossa auditoria localizará a compensação ou abrirá apuração de segurança caso o boleto tenha sido fraudado.`}
-                      onCopySuccess={() => onToast('Fala de alega pagamento copiada!')}
+                      label="Procedimento: Cliente Alega Pagamento"
+                      speech={`Pode me confirmar a data em que o pagamento foi realizado e o valor exato pago?\n\n• Se pago há menos de 2 dias úteis: O prazo bancário de compensação é de até 48h úteis. Agradeça e aguarde a baixa sistêmica.\n• Se pago há mais de 2 dias úteis: Solicite o envio do comprovante autenticado e cópia do boleto para documentos.cac@central.gmfinancial.com com cópia ao escritório.`}
                     />
                   </div>
                   <div className="lg:col-span-4">
                     <QualityAlertBox
                       alert={{
-                        title: 'Alega Pagamento & Fraude',
+                        title: 'Alega Pagamento',
                         badge: 'Registrar Data/Valor',
                         type: 'info',
                         items: [
                           'Registrar data e valor informado pelo cliente.',
-                          'Em suspeita de fraude/golpe, passar o e-mail da Bulgarelli: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com.',
                           'Avisar que ações de cobrança seguem até a baixa efetiva.',
-                          'Tabulação: ALEGA PAGAMENTO (ou SUSPEITA DE FRAUDE se comprovante for falso).'
+                          'Tabulação: ALEGA PAGAMENTO.'
                         ]
                       }}
                     />
@@ -703,7 +699,7 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
             {selectedObjection && (
               <div className="mt-5 p-5 rounded-xl border border-blue-200 bg-blue-50/30 grid grid-cols-1 lg:grid-cols-12 gap-5 animate-in fade-in duration-150">
                 <div className="lg:col-span-8">
-                  <div className="flex items-center gap-2 mb-2">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span className="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full">
                       Cenário Ativo: {selectedObjection.title}
                     </span>
@@ -897,17 +893,21 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
             <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
               <button
                 onClick={() => {
-                  onToast('Tabulação Registrada: PROMESSA DE PAGAMENTO');
+                  onToast('Lembrete: tabule 1549 – Promessa de Pagamento no sistema');
                   onSelectStage(1);
                 }}
                 className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-xs cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Finalizar Atendimento: Tabular PROMESSA DE PAGAMENTO</span>
+                <span>Finalizar Atendimento · Lembrete: tabular 1549 – Promessa de Pagamento no sistema</span>
               </button>
 
               <button
-                onClick={() => onSelectStage(1)}
+                onClick={() => {
+                  onSelectStage(1);
+                  if (onResetCall) onResetCall();
+                  onToast('Roteiro reiniciado e dados da ligação anterior apagados');
+                }}
                 className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />

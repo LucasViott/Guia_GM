@@ -129,7 +129,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Quita+', 'Cartão de Crédito', 'Parcelamento 21x', 'Proposta'],
-    tabulationCode: 'PROMESSA DE PAGAMENTO'
+    tabulationCode: '1549 – Promessa de Pagamento'
   },
   {
     id: 'obj_devolucao',
@@ -151,7 +151,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Devolução Amigável', 'Leilão', 'Saldo Remanescente', 'Anistia', 'Proposta'],
-    tabulationCode: 'DEVOLUÇÃO AMIGÁVEL'
+    tabulationCode: '930 – Entrega Amigável (Andamento)'
   },
   {
     id: 'obj_extensao',
@@ -171,7 +171,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Extensão', 'Prorrogação', 'Diluição', 'Termo WhatsApp', 'Proposta'],
-    tabulationCode: 'SOLICITAÇÃO DE EXTENSÃO'
+    tabulationCode: '2600 – Realocação de Parcela'
   },
   {
     id: 'obj_renegociacao',
@@ -192,7 +192,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Renegociação', 'IOF', 'GAP', 'Prazo 2 Dias', 'Proposta'],
-    tabulationCode: 'PROPOSTA DE RENEGOCIAÇÃO'
+    tabulationCode: '539 – Renegociação'
   },
   {
     id: 'obj_pagamento_parcial',
@@ -212,7 +212,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Pagamento Parcial', 'Cláusula G', 'Condições Gerais', 'Recusa'],
-    tabulationCode: 'SEM PREVISÃO DE PAGAMENTO'
+    tabulationCode: '743 – Sem Previsão de Pagamento'
   },
   {
     id: 'obj_realocacao',
@@ -232,7 +232,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Realocação', 'Comprovante', 'Mês Competência', 'Proposta'],
-    tabulationCode: 'ALEGA PAGAMENTO'
+    tabulationCode: '18 – Alega Pagamento'
   },
   {
     id: 'obj_alterar_vencimento',
@@ -252,7 +252,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Alteração de Vencimento', 'Taxa Deslocamento', 'Limite 2x', 'Proposta'],
-    tabulationCode: 'SOLICITAÇÃO DE ALTERAÇÃO DE VENCIMENTO'
+    tabulationCode: '1549 – Promessa de Pagamento (se regularizar) · 743 – Sem Previsão de Pagamento (se recusar)'
   },
 
   // GRUPO 2: RECLAMAÇÕES DO CLIENTE
@@ -275,7 +275,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Juros', 'Multa 2%', 'Honorários', '0,433% ao dia', 'Reclamação'],
-    tabulationCode: 'SEM PREVISÃO DE PAGAMENTO'
+    tabulationCode: '743 – Sem Previsão de Pagamento'
   },
   {
     id: 'obj_excesso_ligacoes',
@@ -294,7 +294,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Excesso de Ligações', 'Cessamento Diário', 'Cobrança Legal', 'Reclamação'],
-    tabulationCode: 'CONTATO COM O CLIENTE'
+    tabulationCode: '1549 – Promessa de Pagamento (se houver acordo) · 743 – Sem Previsão de Pagamento (se recusar)'
   },
   {
     id: 'obj_desemprego',
@@ -314,7 +314,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Desemprego', 'MetLife', 'Seguro Prestamista', '3004-9329', 'Reclamação'],
-    tabulationCode: 'SEGURO PRESTAMISTA METLIFE'
+    tabulationCode: '743 – Sem Previsão de Pagamento'
   },
   {
     id: 'obj_carro_terceiro',
@@ -334,7 +334,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Terceiro', 'Contrato de Gaveta', 'Cessão Irregular', 'Reclamação'],
-    tabulationCode: 'VEÍCULO COM TERCEIRO SEM PREVISÃO'
+    tabulationCode: '2435 – Veículo com Terceiro Sem Pagamento'
   },
   {
     id: 'obj_consultoria',
@@ -354,7 +354,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Consultoria', 'Ação Revisional', 'Intermediário', 'Golpe Revisional', 'Reclamação'],
-    tabulationCode: 'ASSESSORIA EXTERNA / REVISIONAL'
+    tabulationCode: '4274 – Em Negociação - Consultoria'
   },
   {
     id: 'obj_desconhece_divida',
@@ -362,20 +362,20 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
     numberLabel: '6',
     title: 'Cliente Desconhece a Dívida (Suspeita de Fraude)',
     summary: 'Orientação de registro imediato de Boletim de Ocorrência policial e envio ao CAC.',
-    speech: 'Como o(a) senhor(a) não reconhece a contratação deste financiamento, a orientação da GM Financial e da assessoria Bulgarelli é que registre imediatamente um Boletim de Ocorrência policial e envie a cópia para os e-mails oficiais de evidências: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com. Ressaltamos que as ações de cobrança permanecem ativas no sistema até a conclusão da auditoria.',
+    speech: 'Como o(a) senhor(a) não reconhece a contratação deste financiamento, a orientação da GM Financial é que registre imediatamente um Boletim de Ocorrência policial e envie a cópia para documentos.cac@central.gmfinancial.com. Ressaltamos que as ações de cobrança permanecem ativas no sistema até a conclusão da auditoria.',
     alert: {
-      title: 'Protocolo de Fraude & Evidências',
+      title: 'Protocolo de Fraude',
       badge: 'NCG - Sinalizar Gestão',
       type: 'critical',
       items: [
-        'Orientar envio de B.O. e evidências para: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com.',
-        'Avisar que a cobrança permanece ativa até parecer da auditoria/segurança.',
+        'Orientar envio de B.O. para: documentos.cac@central.gmfinancial.com.',
+        'Avisar que a cobrança permanece ativa até parecer da área de segurança.',
         'Sinalizar à supervisão imediatamente.',
-        'Tabulação: SUSPEITA DE FRAUDE ou DESCONHECE A DÍVIDA.'
+        'Tabulação: DESCONHECE A DÍVIDA.'
       ]
     },
     tags: ['Fraude', 'Desconhece Dívida', 'Boletim de Ocorrência', 'CAC GM', 'Reclamação'],
-    tabulationCode: 'DESCONHECE A DÍVIDA'
+    tabulationCode: '898 – Desconhece Dívida'
   },
   {
     id: 'obj_acao_contraria',
@@ -395,7 +395,7 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
       ]
     },
     tags: ['Ação Contrária', 'Processo Judicial', 'Comarca', 'Vara', 'Reclamação'],
-    tabulationCode: 'ALEGA AÇÃO CONTRÁRIA'
+    tabulationCode: '1491 – Alega Ação Contrária'
   }
 ];
 
@@ -410,7 +410,7 @@ export const MONITORIA_DATA: MonitoriaBlock[] = [
       { peso: 2, pesoTipo: 'low', item: 'Informar credor GM Financial', criterio: 'Não informar o nome do credor ou quando não for feita a separação entre escritório e credor (Ex: Meu nome é Lucas da Bulgarelli Advogados a serviço da GM Financial).' },
       { peso: 2, pesoTipo: 'low', item: 'Nome completo do responsável/cliente', criterio: 'Em contato com o cliente, não confirmar o nome completo do cliente/empresa ou do terceiro responsável pelo pagamento.' },
       { peso: 2, pesoTipo: 'low', item: 'Aviso de contato gravado/monitorado', criterio: 'Não informar ao cliente ou terceiro que o contato telefônico está sendo gravado e monitorado para segurança.' },
-      { peso: 2, pesoTipo: 'low', item: 'Confirmar dados de contato (Cadastro)', criterio: 'Não realizar a confirmação dos dados de contato prioritários: telefone com validação de WhatsApp e e-mail ativo. Nota: A confirmação de endereço passou a ser facultativa/não obrigatória, não gerando desconto de nota.' }
+      { peso: 2, pesoTipo: 'low', item: 'Confirmar dados de contato (Cadastro)', criterio: 'Não realizar a confirmação completa dos dados: endereço, telefone com validação de WhatsApp e e-mail ativo.' }
     ]
   },
   {
@@ -565,7 +565,7 @@ export const TABULACOES_DATA: TabulacaoItem[] = [
     iconeTipo: 'shield-alert',
     observacao: 'Para casos em que o cliente informar que o financiamento foi uma fraude realizada, com envio de evidências.',
     quandoUsar: 'Quando o interlocutor relatar não reconhecer a compra ou financiamento do veículo e informar suspeita de contratação indevida por estelionato/golpe.',
-    restricoes: 'Orientar registro imediato de Boletim de Ocorrência policial e envio aos e-mails oficiais de evidências: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com. Sinalizar à supervisão imediatamente.',
+    restricoes: 'Orientar registro imediato de Boletim de Ocorrência policial e envio ao e-mail documentos.cac@central.gmfinancial.com. Sinalizar à supervisão imediatamente.',
     riscoNCG: true
   },
   {
@@ -574,7 +574,7 @@ export const TABULACOES_DATA: TabulacaoItem[] = [
     iconeTipo: 'receipt',
     observacao: 'Cliente informa que já realizou o pagamento.',
     quandoUsar: 'Cliente informa que já realizou o pagamento da(s) parcela(s) em aberto ou quando solicitar realocação de parcela.',
-    restricoes: 'Checar se pago há menos de 2 dias úteis (aguardar compensação) ou mais de 2 dias úteis / suspeita de fraude (solicitar envio do comprovante autenticado e boleto pago para atendimento.gmac@bulgarellidig.com.br e documentos.cac).',
+    restricoes: 'Checar se pago há menos de 2 dias úteis (aguardar compensação) ou mais de 2 dias úteis (solicitar envio do comprovante autenticado para documentos.cac).',
     riscoNCG: false
   },
   {
@@ -1072,4 +1072,3 @@ export const DICAS_ARGUMENTACAO: DicaArgumentacao[] = [
     tags: ['Silêncio Estratégico', 'Pausa Decisiva', 'Autocontrole', 'Fechamento']
   }
 ];
-
