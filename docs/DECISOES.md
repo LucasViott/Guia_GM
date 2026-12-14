@@ -20,6 +20,7 @@ Atualizado em 14/12/2026.
 | D11 | R4: `metadata.json` sem o recurso de IA (Gemini) que o site não usava | `metadata.json` | Publicado (confirmado pela usuária: a publicação no AI Studio funciona) |
 | D12 | Arquitetura: um site por carteira; este projeto é só GM Financial | – | Aprovado |
 | D16 | Lote 5 (opção B, aprovada em 14/12/2026): V3 vira a base; reaplicadas sobre ela as correções D1, D2, D4, D5, D6, D7, D9, D10, D11 e a D8 nos filtros de Tabulações e de Informações do Sistema (`src/utils/search.ts` só com `normalizeText`). A busca global nova da V3 (`searchDatabase.ts`) foi mantida como está. Conteúdo, layout e CSS não mudaram (o CSS gerado é idêntico ao publicado). O pedido de atualização da monitoria foi guardado em `docs/referencia/Prompt_Atualizacao_Monitoria.txt` | vários | Implementado e verificado; aguardando publicação |
+| D17 | Opção B (14/12/2026): canais oficiais da GM (Central e WhatsApp 0800 728 0613, SAC 0800 721 5394, deficientes auditivos 0800 727 0640, Ouvidoria 0800 722 6022 e site www.gmfinancial.com.br) num cartão novo da aba Canais, no mesmo padrão dos outros, com "Copiar Contatos", e cadastrados na busca global. Texto conforme o Script de Cobrança Administrativa (situação "cliente informa que não recebeu o boleto original"). Números do escritório mantidos | `CanaisAtendimentoView.tsx`, `searchDatabase.ts` | Implementado e verificado (Lote 6) |
 | D13 | Contatos: os agentes devem ter à disposição os números do escritório (0800 056 2410 e WhatsApp (11) 3185-8052) **e** os da GM do script oficial (Central/WhatsApp 0800 728 0613, SAC 0800 721 5394, deficientes auditivos 0800 727 0640, Ouvidoria 0800 722 6022). Manter os dois | – | Aprovado (14/12/2026); falta decidir onde exibir os números da GM (ver P8) |
 | D14 | Seção "5 Pilares Comportamentais de Conversão" (versão antiga) não será recuperada. Ela já não existe no site atual; os trechos espalhados em Dicas e Monitoria continuam como estão | – | Decidido (14/12/2026) |
 | D15 | Hospedagem: o AI Studio publica, mas não será o local definitivo do site | – | Informado (14/12/2026); destino ainda não definido (ver P9) |
@@ -35,7 +36,7 @@ Atualizado em 14/12/2026.
 | P6 | R6: modo escuro por variáveis de cor no lugar das regras com `!important` em `index.css` (65 regras em 14/12/2026). Critério de aceite: comparação visual sem nenhuma diferença nas 9 abas, nos dois modos | Depois de P5 |
 
 | P7 | C1: `npm install` falha numa instalação limpa (conflito entre `esbuild ^0.25` e Vite 8.4, que exige esbuild 0.27 ou 0.28). Só instala ignorando o conflito. Afeta qualquer hospedagem fora do AI Studio e as cópias C6/Amazon | Autorização |
-| P8 | Onde exibir os números oficiais da GM (D13) | Decisão da usuária |
+| ~~P8~~ **Resolvido (D17)** | Onde exibir os números oficiais da GM (D13) | – |
 | P9 | Local definitivo de hospedagem (afeta C1, o processo de publicação e o controle de acesso ao site) | Adiado pela usuária (14/12/2026) |
 | P10 | Dois atalhos do Mural não encontram nada na busca: "Não Acordo (Sanções)" e "Mês Invertido". Causa: a busca não lê o conteúdo escrito direto no JSX (ligado ao P5) | Autorização |
 | P11 | O checklist não zera entre ligações: fica salvo no `localStorage`, e o "Reiniciar Roteiro" não o limpa | Autorização |
@@ -59,3 +60,6 @@ Atualizado em 14/12/2026.
 - No celular, o menu lateral abre por cima do conteúdo quando a página carrega.
 - `package.json` ainda se chama `react-example`; `vite.config.ts` gera um aviso por usar `__dirname`.
 - O mural não prende o foco do teclado nem o devolve ao botão quando fecha (acessibilidade).
+| P19 | **Página em branco fora do AI Studio** (relatado em 14/12/2026). Causa: o `index.html` do código-fonte aponta para `/src/main.tsx`, que o navegador não executa; o site precisa passar pelo build (`npm run build`). Reproduzido: no GitHub Pages dá 404 em `main.tsx`; abrindo o arquivo direto (file://) dá erro de CORS. Não é regressão do Lote 5 (o `index.html` não mudou). Depende também de C1 (P7) e do caminho absoluto do logotipo, que quebra quando o site fica numa subpasta | Decisão da usuária sobre a forma de publicação |
+| P20 | **Risco:** se o repositório do GitHub for público, `docs/referencia/` (script oficial, atalhos do CSLOG, tabela de tabulações), `CLAUDE.md` e `docs/DECISOES.md` ficam acessíveis a qualquer pessoa. GitHub Pages gratuito exige repositório público | Usuária: tornar o repositório privado ou retirar `docs/` |
+| P21 | Modo escuro: o título da seção "E-mails & Canais Oficiais" (aba Canais) fica sobre uma faixa clara de baixo contraste. Já existe no site publicado | Autorização |

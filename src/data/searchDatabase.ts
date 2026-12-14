@@ -268,6 +268,38 @@ const CANAIS_ROBBU_DATA: GlobalSearchItem[] = [
     extraInfo: '3004-9329 / 0800 727 9329'
   },
   {
+    id: 'canal-gm-oficiais',
+    category: 'canais_robbu',
+    categoryLabel: 'Carteiro Digital Robbu & Canais',
+    categoryIcon: 'Phone',
+    tabTarget: 'canais',
+    title: 'Canais Oficiais GM Financial: Central, SAC e Ouvidoria',
+    subtitle: 'Central e WhatsApp 0800 728 0613 · SAC 0800 721 5394 · Ouvidoria 0800 722 6022',
+    content:
+      'WhatsApp 0800 728 0613: assistente virtual no número oficial e verificado. Central de Relacionamento com o Cliente 0800 728 0613, atendimento eletrônico 24h. SAC 0800 721 5394 e Deficientes Auditivos 0800 727 0640, para informações sobre produtos e serviços, reclamações, cancelamentos ou elogios. Ouvidoria 0800 722 6022: necessário contato prévio na Central de Relacionamento com o Cliente ou SAC; será solicitado protocolo. Site: www.gmfinancial.com.br. Indicados no script oficial quando o cliente informa que não recebeu o boleto original.',
+    tags: [
+      'gm financial',
+      'banco gm',
+      'central de relacionamento',
+      'sac',
+      'ouvidoria',
+      'deficientes auditivos',
+      '0800',
+      '0800 728 0613',
+      '0800 721 5394',
+      '0800 727 0640',
+      '0800 722 6022',
+      'whatsapp gm',
+      'site gm',
+      'gmfinancial.com.br',
+      'nao recebeu boleto',
+      'reclamacao',
+      'cancelamento'
+    ],
+    badge: 'Banco GM',
+    extraInfo: 'Central 0800 728 0613 · SAC 0800 721 5394 · Ouvidoria 0800 722 6022'
+  },
+  {
     id: 'canal-horarios-discador',
     category: 'canais_robbu',
     categoryLabel: 'Carteiro Digital Robbu & Canais',
