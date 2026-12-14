@@ -11,7 +11,11 @@ import {
   Building2,
   Calendar,
   ExternalLink,
-  MessageSquare
+  MessageSquare,
+  Send,
+  CheckCircle2,
+  Zap,
+  ShieldCheck
 } from 'lucide-react';
 
 export const CanaisAtendimentoView: React.FC = () => {
@@ -57,7 +61,44 @@ export const CanaisAtendimentoView: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* E-mail Bulgarelli - Evidências & Fraudes */}
+          <div className="p-4 bg-white rounded-xl border border-red-200/90 shadow-2xs hover:border-red-300 transition-colors">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <span className="text-[11px] font-bold text-red-700 uppercase tracking-wider block">
+                  Bulgarelli Advogados · Evidências & Fraudes
+                </span>
+                <span className="font-extrabold text-slate-900 text-sm block mt-0.5">
+                  Recepção de Comprovantes & Suspeita de Golpe
+                </span>
+              </div>
+              <button
+                onClick={() => handleCopy('atendimento.gmac@bulgarellidig.com.br', 'email_bulgarelli')}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 transition-colors shrink-0 cursor-pointer"
+                title="Copiar e-mail de evidências"
+              >
+                {copiedKey === 'email_bulgarelli' ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="text-emerald-700 font-bold">Copiado!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copiar E-mail</span>
+                  </>
+                )}
+              </button>
+            </div>
+            <div className="mt-2.5 p-2 bg-red-50/50 rounded-lg border border-red-200/80 font-mono text-xs font-bold text-red-950 break-all">
+              atendimento.gmac@bulgarellidig.com.br
+            </div>
+            <p className="text-xs text-slate-500 mt-2">
+              Canal oficial da assessoria para envio de comprovantes de pagamento suspeitos, boletos adulterados e documentos de apuração de fraude.
+            </p>
+          </div>
+
           {/* E-mail CAC GM Financial */}
           <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs hover:border-blue-300 transition-colors">
             <div className="flex items-start justify-between gap-2">
@@ -71,7 +112,7 @@ export const CanaisAtendimentoView: React.FC = () => {
               </div>
               <button
                 onClick={() => handleCopy('documentos.cac@central.gmfinancial.com', 'email_cac')}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors shrink-0 cursor-pointer"
                 title="Copiar e-mail"
               >
                 {copiedKey === 'email_cac' ? (
@@ -295,6 +336,159 @@ export const CanaisAtendimentoView: React.FC = () => {
               <span><strong>Agendamento Específico:</strong> Caso o cliente atenda e solicite agendamento para horário conveniente dentro da faixa legal, utilize a tabulação <strong>Agendamento (Cód. 6)</strong> especificando a data e o horário acordados.</span>
             </li>
           </ul>
+        </div>
+      </div>
+
+      {/* BLOCO 3: CARTEIRO DIGITAL ROBBU (DISPARO AUTOMATIZADO MULTICANAL & ACIONAMENTO SEGURO) */}
+      <div className="bg-white border border-emerald-200/90 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5 bg-gradient-to-br from-white via-emerald-50/20 to-white">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-100">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="p-1 rounded bg-emerald-100 text-emerald-700">
+                <Send className="w-4 h-4" />
+              </span>
+              <h3 className="text-lg font-extrabold text-slate-900">
+                Carteiro Digital Robbu (Disparo Automatizado & Notificações)
+              </h3>
+            </div>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Plataforma oficial e homologada utilizada pela assessoria Bulgarelli Advogados e pelo Banco GM para o envio seguro de boletos, notificações e lembretes multicanal.
+            </p>
+          </div>
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Canal Homologado GM</span>
+          </span>
+        </div>
+
+        {/* Visão Geral da Ferramenta Robbu */}
+        <div className="p-4 bg-emerald-50/50 rounded-xl border border-emerald-200/80 text-xs text-slate-700 space-y-2">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-900">
+            <Zap className="w-3.5 h-3.5 text-emerald-600" />
+            <span>O que é e como atua o Carteiro Digital Robbu na Operação</span>
+          </div>
+          <p className="leading-relaxed">
+            O <strong>Carteiro Digital Robbu</strong> é o motor de disparo multicanal (WhatsApp Oficial Verificado, SMS e E-mail) integrado ao CRM da Bulgarelli. Ele garante que o boleto ou linha digitável formalizado durante o atendimento chegue de forma instantânea, criptografada e segura ao cliente, blindando o contrato contra golpes de falsos boletos.
+          </p>
+        </div>
+
+        {/* Grid de Diretrizes do Carteiro Digital Robbu */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          {/* Card 1: Disparo em Linha (Tempo Real) */}
+          <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2 hover:border-emerald-300 transition-colors">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-md bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">
+                1
+              </span>
+              <h4 className="font-bold text-slate-900 text-sm">
+                Disparo em Tempo Real com o Cliente em Linha
+              </h4>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Ao formalizar o acordo ou a 2ª via, o operador deve realizar o disparo pelo <strong>Carteiro Digital Robbu</strong> mantendo o cliente na chamada:
+            </p>
+            <ul className="space-y-1 pl-2 text-slate-700">
+              <li className="flex items-start gap-1">
+                <span className="text-emerald-600 font-bold">✔</span>
+                <span>Confirme o recebimento instantâneo no WhatsApp ou SMS do cliente.</span>
+              </li>
+              <li className="flex items-start gap-1">
+                <span className="text-emerald-600 font-bold">✔</span>
+                <span>Solicite que o cliente abra a notificação e confira os primeiros dígitos da linha digitável: <strong>34191</strong> (Banco Itaú).</span>
+              </li>
+              <li className="flex items-start gap-1">
+                <span className="text-emerald-600 font-bold">✔</span>
+                <span>Evita que o cliente esqueça ou alegue não ter recebido o documento.</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Card 2: Multicanalidade (WhatsApp, SMS e E-mail) */}
+          <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2 hover:border-emerald-300 transition-colors">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-md bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">
+                2
+              </span>
+              <h4 className="font-bold text-slate-900 text-sm">
+                Canais Suportados e Formatos de Envio
+              </h4>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              O Robbu entrega a cobrança na modalidade mais conveniente para o perfil do cliente:
+            </p>
+            <ul className="space-y-1.5 pl-2 text-slate-700">
+              <li className="flex items-start gap-1.5">
+                <span className="text-blue-600 font-bold">📱 WhatsApp:</span>
+                <span>Mensagem oficial com linha digitável copiável e PDF anexo protegido com senha (número completo do CPF/CNPJ).</span>
+              </li>
+              <li className="flex items-start gap-1.5">
+                <span className="text-amber-600 font-bold">💬 SMS:</span>
+                <span>Envio direto da linha digitável para pagamento imediato via internet banking, ideal para clientes sem sinal de dados.</span>
+              </li>
+              <li className="flex items-start gap-1.5">
+                <span className="text-purple-600 font-bold">✉️ E-mail:</span>
+                <span>PDF autenticado com demonstrativo completo do acordo e aviso formal de quitação.</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Card 3: Regras Antifraude no Envio pelo Robbu */}
+          <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2 hover:border-red-300 transition-colors">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-md bg-red-100 text-red-700 font-bold flex items-center justify-center text-xs">
+                3
+              </span>
+              <h4 className="font-bold text-slate-900 text-sm">
+                Blindagem Antifraude no Acionamento Digital
+              </h4>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Mesmo disparando pelo Robbu, o operador é obrigado a instruir o cliente verbalmente:
+            </p>
+            <ul className="space-y-1 pl-2 text-slate-700">
+              <li className="flex items-start gap-1">
+                <span className="text-red-600 font-bold">⚠</span>
+                <span><strong>Beneficiário Oficial:</strong> Deve constar exclusivamente <strong>BANCO GM S/A</strong>.</span>
+              </li>
+              <li className="flex items-start gap-1">
+                <span className="text-red-600 font-bold">⚠</span>
+                <span><strong>Início 34191:</strong> O código de barras é sempre do Banco Itaú iniciando com 34191.</span>
+              </li>
+              <li className="flex items-start gap-1">
+                <span className="text-red-600 font-bold">⚠</span>
+                <span><strong>Sem Pix ou TED:</strong> A GM Financial NÃO envia QR Code Pix para pessoas físicas nem transfere para outras contas.</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Card 4: Horários e Tabulações do Robbu */}
+          <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2 hover:border-emerald-300 transition-colors">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-md bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs">
+                4
+              </span>
+              <h4 className="font-bold text-slate-900 text-sm">
+                Janela de Envio & Registro Sistêmico
+              </h4>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              O Carteiro Digital segue os mesmos limites legais de acionamento do discador:
+            </p>
+            <ul className="space-y-1 pl-2 text-slate-700">
+              <li className="flex items-start gap-1">
+                <span className="text-indigo-600 font-bold">🕒</span>
+                <span><strong>Segunda a Sexta:</strong> das 08h00 às 20h00.</span>
+              </li>
+              <li className="flex items-start gap-1">
+                <span className="text-indigo-600 font-bold">🕒</span>
+                <span><strong>Sábados:</strong> das 08h00 às 14h00. Domingos/feriados: disparos bloqueados.</span>
+              </li>
+              <li className="flex items-start gap-1">
+                <span className="text-indigo-600 font-bold">🏷</span>
+                <span><strong>Tabulações no CSLOG:</strong> Registrar <em>PROMESSA DE PAGAMENTO (Cód. 1549)</em> ou <em>REENVIO DE BOLETO (Cód. 1547)</em> conforme o caso.</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

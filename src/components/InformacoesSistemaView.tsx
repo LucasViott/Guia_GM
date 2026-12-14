@@ -8,7 +8,8 @@ import {
   Layers,
   ArrowRight,
   Sparkles,
-  Command
+  Command,
+  Send
 } from 'lucide-react';
 
 interface ShortcutItem {
@@ -324,16 +325,31 @@ export const InformacoesSistemaView: React.FC = () => {
       )}
 
       {/* Tabela de Referência Rápida */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-        <div className="flex items-center gap-2 pb-3 mb-3 border-b border-slate-100">
-          <Info className="w-4 h-4 text-blue-600" />
-          <h4 className="text-sm font-bold text-slate-900">
-            Dica Prática para o Operador no Sistema CSLOG
-          </h4>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+          <div className="flex items-center gap-2 pb-3 mb-3 border-b border-slate-100">
+            <Info className="w-4 h-4 text-blue-600" />
+            <h4 className="text-sm font-bold text-slate-900">
+              Dica Prática para o Operador no Sistema CSLOG
+            </h4>
+          </div>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            O domínio das teclas de função acelera em até 40% o tempo médio de atendimento (TMA) e evita erros de tabulação. Antes de formular a proposta ao cliente, acesse <kbd className="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-mono text-[11px]">F6</kbd> (Movimento) para checar o saldo e <kbd className="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-mono text-[11px]">F7</kbd> (Cálculo) para verificar as alçadas permitidas. Concluída a negociação, finalize com <kbd className="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-mono text-[11px]">F8</kbd> (Acordo).
+          </p>
         </div>
-        <p className="text-xs text-slate-600 leading-relaxed">
-          O domínio das teclas de função acelera em até 40% o tempo médio de atendimento (TMA) e evita erros de tabulação. Antes de formular a proposta ao cliente, acesse <kbd className="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-mono text-[11px]">F6</kbd> (Movimento) para checar o saldo e <kbd className="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-mono text-[11px]">F7</kbd> (Cálculo) para verificar as alçadas permitidas. Concluída a negociação, finalize com <kbd className="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-mono text-[11px]">F8</kbd> (Acordo).
-        </p>
+
+        {/* Integração com Carteiro Digital Robbu */}
+        <div className="bg-emerald-50/50 border border-emerald-200 rounded-xl p-5 shadow-xs">
+          <div className="flex items-center gap-2 pb-3 mb-3 border-b border-emerald-200/80">
+            <Send className="w-4 h-4 text-emerald-600" />
+            <h4 className="text-sm font-bold text-slate-900">
+              Integração Carteiro Digital Robbu & Envio de Boletos
+            </h4>
+          </div>
+          <p className="text-xs text-slate-700 leading-relaxed">
+            Após calcular a proposta na tecla <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-[11px]">F7</kbd> e formalizar o acordo na tecla <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-[11px]">F8</kbd>, utilize o <strong>Carteiro Digital Robbu</strong> para o disparo imediato do boleto via WhatsApp/SMS/E-mail com o cliente em linha, garantindo a validação instantânea do código antifraude (34191 Banco Itaú).
+          </p>
+        </div>
       </div>
     </div>
   );

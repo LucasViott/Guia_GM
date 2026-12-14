@@ -27,6 +27,7 @@ export const OperationalMuralModal: React.FC<OperationalMuralModalProps> = ({
     { label: 'MetLife Seguro', query: 'MetLife' },
     { label: 'Mês Invertido', query: 'Mês Invertido' },
     { label: 'Devolução Amigável', query: 'Devolução' },
+    { label: 'Carteiro Robbu', query: 'Robbu' },
     { label: 'Confirmação Positiva', query: 'Confirmação positiva' }
   ];
 
@@ -103,6 +104,10 @@ export const OperationalMuralModal: React.FC<OperationalMuralModalProps> = ({
             <div>
               <strong className="text-blue-900">4. Desconto Progressivo:</strong>{' '}
               Nunca forneça a condição máxima na abertura. Exija uma contrapartida de data do cliente antes de aplicar alçada.
+            </div>
+            <div>
+              <strong className="text-blue-900">5. Carteiro Digital Robbu & Evidências de Fraude:</strong>{' '}
+              Utilize o <strong>Carteiro Digital Robbu</strong> para disparo instantâneo em linha (WhatsApp/SMS). Em suspeitas de fraude ou comprovantes adulterados, oriente envio imediato para <strong>atendimento.gmac@bulgarellidig.com.br</strong> e <strong>documentos.cac@central.gmfinancial.com</strong>.
             </div>
           </div>
         </div>

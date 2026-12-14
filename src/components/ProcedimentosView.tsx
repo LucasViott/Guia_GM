@@ -138,7 +138,7 @@ export const ProcedimentosView: React.FC = () => {
               <ul className="space-y-1.5 pl-1">
                 <li className="flex items-start gap-1.5">
                   <span className="text-red-600 font-bold">•</span>
-                  <span><strong>Orientar B.O.:</strong> Oriente o cliente a registrar o Boletim de Ocorrência policial e encaminhar imediatamente para a GM Financial no e-mail: <strong className="text-blue-700">documentos.cac@central.gmfinancial.com</strong>.</span>
+                  <span><strong>Orientar B.O. e Envio de Evidências:</strong> Oriente o cliente a registrar o Boletim de Ocorrência policial e encaminhar imediatamente para os e-mails oficiais de evidências e auditoria: <strong className="text-blue-700">atendimento.gmac@bulgarellidig.com.br</strong> (Bulgarelli Advogados) e <strong className="text-blue-700">documentos.cac@central.gmfinancial.com</strong> (CAC GM Financial).</span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <span className="text-red-600 font-bold">•</span>
@@ -146,7 +146,7 @@ export const ProcedimentosView: React.FC = () => {
                 </li>
                 <li className="flex items-start gap-1.5">
                   <span className="text-red-600 font-bold">•</span>
-                  <span><strong>Já enviou anteriormente:</strong> Caso o cliente informe que já enviou o boletim, solicite a evidência/protocolo e compartilhe imediatamente com a gestão da GM Financial.</span>
+                  <span><strong>Já enviou anteriormente:</strong> Caso o cliente informe que já enviou o boletim ou comprovante, solicite a evidência/protocolo e compartilhe imediatamente com a gestão da Bulgarelli e GM Financial.</span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <span className="text-red-600 font-bold">•</span>
@@ -159,7 +159,7 @@ export const ProcedimentosView: React.FC = () => {
                 <span className="block text-[11px] font-extrabold uppercase tracking-wider text-red-700 mb-1">
                   🗣️ Exemplo de Fala Recomendada:
                 </span>
-                "Como o Sr.(a) não reconhece a dívida, a orientação da GM Financial é que registre um boletim de ocorrência e envie uma cópia para o e-mail documentos.cac@central.gmfinancial.com, lembrando que as ações de cobrança permanecem até a finalização da análise em sistema."
+                "Como o Sr.(a) não reconhece a dívida, a orientação da assessoria Bulgarelli e da GM Financial é que registre um boletim de ocorrência e envie uma cópia com as evidências para os e-mails atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com, lembrando que as ações de cobrança permanecem ativas até a finalização da perícia em sistema."
               </div>
             </div>
           </div>

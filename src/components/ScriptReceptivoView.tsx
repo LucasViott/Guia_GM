@@ -259,13 +259,13 @@ export const ScriptReceptivoView: React.FC<ScriptReceptivoViewProps> = ({
             ) : (
               <div className="space-y-3">
                 <div className="p-3 bg-white rounded-lg border border-amber-200 text-xs text-slate-700">
-                  <strong className="text-amber-900 block mb-1">Regra Oficial para Pagamento com Mais de 2 Dias:</strong>
-                  Questionar se o assunto já foi direcionado ao CAC. Solicitar o envio de cópia do comprovante de pagamento, cópia do boleto pago e breve relato para <strong className="text-blue-700 font-mono">documentos.cac@central.gmfinancial.com</strong>.
+                  <strong className="text-amber-900 block mb-1">Regra Oficial para Pagamento com Mais de 2 Dias / Suspeita de Fraude:</strong>
+                  Questionar se o assunto já foi direcionado ao CAC. Solicitar o envio de cópia do comprovante de pagamento, cópia do boleto pago e breve relato para os e-mails oficiais de evidências: <strong className="text-blue-700 font-mono">atendimento.gmac@bulgarellidig.com.br</strong> (Bulgarelli) e <strong className="text-blue-700 font-mono">documentos.cac@central.gmfinancial.com</strong> (CAC GM).
                 </div>
                 <SpeechCard
-                  label="Fala Oficial para Pagamento com Mais de 2 Dias"
-                  speech={`Sr.(a) ${vars.nomeCliente}, como o pagamento foi realizado há mais de 02 dias úteis e ainda não constou a baixa no sistema financeiro, para que a auditoria da GM Financial possa localizar e regularizar sua parcela imediatamente, solicito que encaminhe uma foto ou PDF do comprovante de pagamento e do boleto quitado para o e-mail: documentos.cac@central.gmfinancial.com, com um breve relato. Assim que enviado, a auditoria fará a validação em sistema. O senhor(a) também pode nos enviar pelo WhatsApp oficial (11) 3185-8052 para anexarmos ao contrato.`}
-                  note="Tabulação: ALEGA PAGAMENTO (Cód. 18) ou COMPROVANTE DE PAGAMENTO (Cód. 600)."
+                  label="Fala Oficial para Pagamento com Mais de 2 Dias / Suspeita de Fraude"
+                  speech={`Sr.(a) ${vars.nomeCliente}, como o pagamento foi realizado há mais de 02 dias úteis e ainda não constou a baixa no sistema financeiro, para que a auditoria da GM Financial e a assessoria jurídica Bulgarelli possam localizar e regularizar sua parcela imediatamente, solicito que encaminhe uma foto ou PDF do comprovante de pagamento e do boleto quitado para os e-mails oficiais: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com, com um breve relato. Assim que enviado, a auditoria fará a validação em sistema. O senhor(a) também pode nos enviar pelo WhatsApp oficial (11) 3185-8052 para anexarmos ao contrato.`}
+                  note="Tabulação: ALEGA PAGAMENTO (Cód. 18) ou COMPROVANTE DE PAGAMENTO (Cód. 600) / SUSPEITA DE FRAUDE (Cód. 10)."
                   onCopySuccess={() => onToast('Fala de evidências copiada!')}
                 />
               </div>

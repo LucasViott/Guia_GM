@@ -44,7 +44,7 @@ export const ATENDIMENTO_CHECKLIST_DATA: ChecklistItem[] = [
   {
     id: 'ck_cadastro',
     etapa: '1. Abertura',
-    texto: 'Atualizar cadastro (Endereço com CEP, Telefone/WhatsApp e E-mail)',
+    texto: 'Atualizar cadastro: Telefone/WhatsApp e E-mail (Endereço é facultativo)',
     peso: '-2 pts'
   },
 

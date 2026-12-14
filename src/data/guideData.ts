@@ -362,16 +362,16 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
     numberLabel: '6',
     title: 'Cliente Desconhece a Dívida (Suspeita de Fraude)',
     summary: 'Orientação de registro imediato de Boletim de Ocorrência policial e envio ao CAC.',
-    speech: 'Como o(a) senhor(a) não reconhece a contratação deste financiamento, a orientação da GM Financial é que registre imediatamente um Boletim de Ocorrência policial e envie a cópia para documentos.cac@central.gmfinancial.com. Ressaltamos que as ações de cobrança permanecem ativas no sistema até a conclusão da auditoria.',
+    speech: 'Como o(a) senhor(a) não reconhece a contratação deste financiamento, a orientação da GM Financial e da assessoria Bulgarelli é que registre imediatamente um Boletim de Ocorrência policial e envie a cópia para os e-mails oficiais de evidências: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com. Ressaltamos que as ações de cobrança permanecem ativas no sistema até a conclusão da auditoria.',
     alert: {
-      title: 'Protocolo de Fraude',
+      title: 'Protocolo de Fraude & Evidências',
       badge: 'NCG - Sinalizar Gestão',
       type: 'critical',
       items: [
-        'Orientar envio de B.O. para: documentos.cac@central.gmfinancial.com.',
-        'Avisar que a cobrança permanece ativa até parecer da área de segurança.',
+        'Orientar envio de B.O. e evidências para: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com.',
+        'Avisar que a cobrança permanece ativa até parecer da auditoria/segurança.',
         'Sinalizar à supervisão imediatamente.',
-        'Tabulação: DESCONHECE A DÍVIDA.'
+        'Tabulação: SUSPEITA DE FRAUDE ou DESCONHECE A DÍVIDA.'
       ]
     },
     tags: ['Fraude', 'Desconhece Dívida', 'Boletim de Ocorrência', 'CAC GM', 'Reclamação'],
@@ -410,7 +410,7 @@ export const MONITORIA_DATA: MonitoriaBlock[] = [
       { peso: 2, pesoTipo: 'low', item: 'Informar credor GM Financial', criterio: 'Não informar o nome do credor ou quando não for feita a separação entre escritório e credor (Ex: Meu nome é Lucas da Bulgarelli Advogados a serviço da GM Financial).' },
       { peso: 2, pesoTipo: 'low', item: 'Nome completo do responsável/cliente', criterio: 'Em contato com o cliente, não confirmar o nome completo do cliente/empresa ou do terceiro responsável pelo pagamento.' },
       { peso: 2, pesoTipo: 'low', item: 'Aviso de contato gravado/monitorado', criterio: 'Não informar ao cliente ou terceiro que o contato telefônico está sendo gravado e monitorado para segurança.' },
-      { peso: 2, pesoTipo: 'low', item: 'Confirmar dados de contato (Cadastro)', criterio: 'Não realizar a confirmação completa dos dados: endereço, telefone com validação de WhatsApp e e-mail ativo.' }
+      { peso: 2, pesoTipo: 'low', item: 'Confirmar dados de contato (Cadastro)', criterio: 'Não realizar a confirmação dos dados de contato prioritários: telefone com validação de WhatsApp e e-mail ativo. Nota: A confirmação de endereço passou a ser facultativa/não obrigatória, não gerando desconto de nota.' }
     ]
   },
   {
@@ -565,7 +565,7 @@ export const TABULACOES_DATA: TabulacaoItem[] = [
     iconeTipo: 'shield-alert',
     observacao: 'Para casos em que o cliente informar que o financiamento foi uma fraude realizada, com envio de evidências.',
     quandoUsar: 'Quando o interlocutor relatar não reconhecer a compra ou financiamento do veículo e informar suspeita de contratação indevida por estelionato/golpe.',
-    restricoes: 'Orientar registro imediato de Boletim de Ocorrência policial e envio ao e-mail documentos.cac@central.gmfinancial.com. Sinalizar à supervisão imediatamente.',
+    restricoes: 'Orientar registro imediato de Boletim de Ocorrência policial e envio aos e-mails oficiais de evidências: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com. Sinalizar à supervisão imediatamente.',
     riscoNCG: true
   },
   {
@@ -574,7 +574,7 @@ export const TABULACOES_DATA: TabulacaoItem[] = [
     iconeTipo: 'receipt',
     observacao: 'Cliente informa que já realizou o pagamento.',
     quandoUsar: 'Cliente informa que já realizou o pagamento da(s) parcela(s) em aberto ou quando solicitar realocação de parcela.',
-    restricoes: 'Checar se pago há menos de 2 dias úteis (aguardar compensação) ou mais de 2 dias úteis (solicitar envio do comprovante autenticado para documentos.cac).',
+    restricoes: 'Checar se pago há menos de 2 dias úteis (aguardar compensação) ou mais de 2 dias úteis / suspeita de fraude (solicitar envio do comprovante autenticado e boleto pago para atendimento.gmac@bulgarellidig.com.br e documentos.cac).',
     riscoNCG: false
   },
   {

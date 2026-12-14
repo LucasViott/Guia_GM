@@ -360,6 +360,11 @@ export default function App() {
               <SearchResultsView
                 query={searchQuery}
                 onClear={() => setSearchQuery('')}
+                onNavigateToTab={(tab, stageId) => {
+                  setActiveTab(tab);
+                  if (stageId) setActiveStage(stageId);
+                  setSearchQuery('');
+                }}
               />
             ) : (
               <>
