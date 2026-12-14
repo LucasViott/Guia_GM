@@ -99,15 +99,17 @@ export const ScriptPreventivoView: React.FC<ScriptPreventivoViewProps> = ({
           <div className="lg:col-span-4">
             <QualityAlertBox
               alert={{
-                title: 'Confirmação Positiva no Preventivo',
-                badge: 'NCG - Zera (0)',
+                title: 'Abertura & Positiva no Preventivo',
+                badge: 'NCG (100) / -1 Pt',
                 type: 'critical',
-                pointsDeduction: 'Zera a chamada se falhar',
+                pointsDeduction: 'Zera (NCG 100) na confirmação | -1 pt por item de abertura',
                 items: [
-                  'Confirmar 6 primeiros dígitos do CPF do titular.',
-                  'Fazer 1 pergunta de segurança do veículo.',
-                  'Citar Bulgarelli Advogados em nome da GM Financial.',
-                  'Avisar que a ligação é gravada.'
+                  'Confirmar 6 primeiros dígitos do CPF + 1 pergunta de segurança do veículo [NCG 100].',
+                  'Confirmar nome completo do cliente/responsável (-1 pt).',
+                  'Apresentar seu primeiro nome no início do contato (-1 pt).',
+                  'Citar Bulgarelli Advogados e separar do credor GM Financial (-1 pt).',
+                  'Avisar que a ligação é gravada/monitorada (-1 pt).',
+                  'Confirmar telefone e e-mail de contato (-1 pt).'
                 ]
               }}
             />
@@ -269,10 +271,10 @@ export const ScriptPreventivoView: React.FC<ScriptPreventivoViewProps> = ({
         )}
       </div>
 
-      {/* REGRAS DO PREVENTIVO */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-        <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">
-          Norma Operacional do Preventivo (Regra GM Financial):
+      {/* REGRAS DO PREVENTIVO & CHECK DE MONITORIA */}
+      <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+        <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+          Norma Operacional & Lembretes de Monitoria no Preventivo:
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600">
           <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
@@ -283,6 +285,34 @@ export const ScriptPreventivoView: React.FC<ScriptPreventivoViewProps> = ({
             <strong className="text-slate-900 block mb-0.5">Canais de Confirmação:</strong>
             Disponibilize sempre o WhatsApp oficial (11) 3185-8052 para que o cliente envie o comprovante assim que realizar a liquidação, agilizando o registro no sistema CSLOG.
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+          <QualityAlertBox
+            alert={{
+              title: 'Antifraude, Sanções & Canais',
+              badge: '-22 Pts Total',
+              type: 'warning',
+              pointsDeduction: '-10 pts (Antifraude) | -10 pts (Sanções) | -2 pts (Canais)',
+              items: [
+                'Antifraude (-10 pts): reforçar Banco Itaú (34191), Beneficiário BANCO GM S/A e dados pessoais / senha CPF.',
+                'Sanções no Cenário Negativo (-10 pts): perda do desconto, juros/multas, restrição no nome, alienação e ajuizamento.',
+                'Canais & Horários (-2 pts): 0800 056 2410, WhatsApp (11) 3185-8052 (Seg-Sex 08:00-20:00 / Sáb 08:00-14:00).'
+              ]
+            }}
+          />
+          <QualityAlertBox
+            alert={{
+              title: 'Tabulação (NCG) & Termos Técnicos (NCB)',
+              badge: 'NCG 100 / NCB 40',
+              type: 'critical',
+              pointsDeduction: 'NCG (100 - Zera) | NCB (-40 pts)',
+              items: [
+                'NCG · Tabulação Correta (100): usar Cód. 424 (Preventivo Positivo), Cód. 1547 (Reenvio) ou Cód. 425 (Preventivo Negativo) com campos completos.',
+                'NCB · Termos Técnicos (40): nunca utilizar termos internos como "boletagem", "sistema não permite" ou "sistema bloqueou".'
+              ]
+            }}
+          />
         </div>
       </div>
     </div>

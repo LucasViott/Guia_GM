@@ -11,6 +11,7 @@ import {
   Command,
   Send
 } from 'lucide-react';
+import { normalizeText } from '../utils/search';
 
 interface ShortcutItem {
   tecla: string;
@@ -127,13 +128,13 @@ export const InformacoesSistemaView: React.FC = () => {
   };
 
   const filteredShortcuts = SHORTCUTS_DATA.filter(item => {
-    const q = searchTerm.toLowerCase().trim();
+    const q = normalizeText(searchTerm.trim());
     if (!q) return true;
     return (
-      item.tecla.toLowerCase().includes(q) ||
-      item.aba.toLowerCase().includes(q) ||
-      item.paraQueServe.toLowerCase().includes(q) ||
-      item.tag.toLowerCase().includes(q)
+      normalizeText(item.tecla).includes(q) ||
+      normalizeText(item.aba).includes(q) ||
+      normalizeText(item.paraQueServe).includes(q) ||
+      normalizeText(item.tag).includes(q)
     );
   });
 
@@ -163,6 +164,7 @@ export const InformacoesSistemaView: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Pesquisar atalho por tecla, aba ou função (ex: F7, Cálculo, Bem, Ctrl)..."
+            aria-label="Pesquisar atalhos do sistema"
             className="w-full pl-9 pr-8 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-400/20 bg-slate-50/70 focus:bg-white text-slate-900 transition-all placeholder:text-slate-400"
           />
           {searchTerm && (

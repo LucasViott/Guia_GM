@@ -26,10 +26,20 @@ export interface ObjectionItem {
 }
 
 export interface MonitoriaRow {
-  peso: number | 'NCG';
-  pesoTipo: 'low' | 'mid' | 'high' | 'ncg';
+  peso: number | 'NCG' | 'NCB';
+  pesoLabel?: string;
+  pesoTipo: 'low' | 'mid' | 'high' | 'ncg' | 'ncb';
   item: string;
   criterio: string;
+}
+
+export interface MonitoriaParte {
+  id: string;
+  titulo: string;
+  subtitulo: string;
+  badgeText?: string;
+  isNCB?: boolean;
+  rows: MonitoriaRow[];
 }
 
 export interface MonitoriaBlock {
@@ -37,6 +47,7 @@ export interface MonitoriaBlock {
   titulo: string;
   subtitulo: string;
   isNCG?: boolean;
+  partes?: MonitoriaParte[];
   rows: MonitoriaRow[];
 }
 
@@ -362,16 +373,16 @@ export const OBJECTIONS_CATALOG: ObjectionItem[] = [
     numberLabel: '6',
     title: 'Cliente Desconhece a Dívida (Suspeita de Fraude)',
     summary: 'Orientação de registro imediato de Boletim de Ocorrência policial e envio ao CAC.',
-    speech: 'Como o(a) senhor(a) não reconhece a contratação deste financiamento, a orientação da GM Financial é que registre imediatamente um Boletim de Ocorrência policial e envie a cópia para documentos.cac@central.gmfinancial.com. Ressaltamos que as ações de cobrança permanecem ativas no sistema até a conclusão da auditoria.',
+    speech: 'Como o(a) senhor(a) não reconhece a contratação deste financiamento, a orientação da GM Financial e da assessoria Bulgarelli é que registre imediatamente um Boletim de Ocorrência policial e envie a cópia para os e-mails oficiais de evidências: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com. Ressaltamos que as ações de cobrança permanecem ativas no sistema até a conclusão da auditoria.',
     alert: {
-      title: 'Protocolo de Fraude',
+      title: 'Protocolo de Fraude & Evidências',
       badge: 'NCG - Sinalizar Gestão',
       type: 'critical',
       items: [
-        'Orientar envio de B.O. para: documentos.cac@central.gmfinancial.com.',
-        'Avisar que a cobrança permanece ativa até parecer da área de segurança.',
+        'Orientar envio de B.O. e evidências para: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com.',
+        'Avisar que a cobrança permanece ativa até parecer da auditoria/segurança.',
         'Sinalizar à supervisão imediatamente.',
-        'Tabulação: DESCONHECE A DÍVIDA.'
+        'Tabulação: SUSPEITA DE FRAUDE ou DESCONHECE A DÍVIDA.'
       ]
     },
     tags: ['Fraude', 'Desconhece Dívida', 'Boletim de Ocorrência', 'CAC GM', 'Reclamação'],
@@ -403,54 +414,399 @@ export const MONITORIA_DATA: MonitoriaBlock[] = [
   {
     id: 'bloco1',
     titulo: 'Bloco 1 · Abertura da Ligação e Saudação',
-    subtitulo: 'Regras de apresentação e formalidades normativas',
+    subtitulo:
+      'No momento inicial do contato, espera-se que o operador seja cordial, realize as identificações e confirmações necessárias para conduzir a conversa. O objetivo é estabelecer uma conexão com o cliente e garantir que as informações sejam transmitidas corretamente.',
     rows: [
-      { peso: 2, pesoTipo: 'low', item: 'Nome do operador', criterio: 'Não informar o nome do operador (Apenas primeiro nome).' },
-      { peso: 2, pesoTipo: 'low', item: 'Nome do escritório', criterio: 'Não informar o nome do escritório (Bulgarelli Advogados).' },
-      { peso: 2, pesoTipo: 'low', item: 'Informar credor GM Financial', criterio: 'Não informar o nome do credor ou quando não for feita a separação entre escritório e credor (Ex: Meu nome é Lucas da Bulgarelli Advogados a serviço da GM Financial).' },
-      { peso: 2, pesoTipo: 'low', item: 'Nome completo do responsável/cliente', criterio: 'Em contato com o cliente, não confirmar o nome completo do cliente/empresa ou do terceiro responsável pelo pagamento.' },
-      { peso: 2, pesoTipo: 'low', item: 'Aviso de contato gravado/monitorado', criterio: 'Não informar ao cliente ou terceiro que o contato telefônico está sendo gravado e monitorado para segurança.' },
-      { peso: 2, pesoTipo: 'low', item: 'Confirmar dados de contato (Cadastro)', criterio: 'Não realizar a confirmação completa dos dados: endereço, telefone com validação de WhatsApp e e-mail ativo.' }
+      {
+        peso: 1,
+        pesoTipo: 'low',
+        item: 'Nome operador',
+        criterio:
+          'Considerar não conforme quando atendente não se apresenta no início do contato (Apenas primeiro nome).'
+      },
+      {
+        peso: 1,
+        pesoTipo: 'low',
+        item: 'Nome do escritório / Informar o credor GM Financial',
+        criterio:
+          'Considerar não conforme quando atendente não informar o nome do escritório (Bulgarelli). Considerar não conforme quando atendente não informar o nome do credor ou quando não for feita a separação entre escritório e credor (GM Financial).'
+      },
+      {
+        peso: 1,
+        pesoTipo: 'low',
+        item: 'Nome completo do responsável / Nome completo do cliente',
+        criterio:
+          'Considerar não conforme quando atendente em contato, não confirmar o nome completo do cliente ou nome do responsável pelo pagamento.'
+      },
+      {
+        peso: 1,
+        pesoTipo: 'low',
+        item: 'Informar que contato é gravado/monitorado',
+        criterio:
+          'Considerar não conforme quando atendente não informar ao cliente ou terceiro responsável pelo pagamento que o contato está sendo gravado/monitorado.'
+      },
+      {
+        peso: 1,
+        pesoTipo: 'low',
+        item: 'Confirmação dos dados do contato (e-mail e telefone)',
+        criterio:
+          'Considerar não conforme quando atendente não confirmar telefone e e-mail de contato do cliente, durante atendimento.'
+      }
     ]
   },
   {
     id: 'bloco2',
     titulo: 'Bloco 2 · Negociação, Condução & Flexibilidade',
-    subtitulo: 'Apresentação dos valores, prazos e aplicação de descontos',
+    subtitulo:
+      'Apresentação detalhada da dívida, oferta gradativa de condições e condução empática do diálogo.',
+    partes: [
+      {
+        id: 'bloco2-parte-a',
+        titulo: 'PARTE A: Argumentação e Negociação',
+        subtitulo:
+          'Nesta etapa, o atendente apresenta a situação ao cliente, conduz a conversa de forma organizada e busca uma solução apropriada. É imprescindível que o operador esclareça detalhadamente a dívida, valores, prazos e condições. Trabalhe os descontos e campanhas de forma gradativa, destacando os benefícios da regularização da pendência, assegurando plena compreensão e segurança ao cliente ou terceiro na tomada de decisão.',
+        rows: [
+          {
+            peso: 2,
+            pesoTipo: 'low',
+            item: 'Parcelas em atraso',
+            criterio:
+              'Considerar não conforme quando atendente não verbalizar qual(is) a(s) parcela(s) em aberto.'
+          },
+          {
+            peso: 2,
+            pesoTipo: 'low',
+            item: 'Dia do vencimento da parcela / dias em atraso',
+            criterio:
+              'Considerar não conforme quando atendente não informar o dia e mês de vencimento da parcela mais antiga e total de dias em atraso.'
+          },
+          {
+            peso: 2,
+            pesoTipo: 'low',
+            item: 'Valor atualizado',
+            criterio:
+              'Considerar não conforme quando atendente não informar o valor da dívida atualizada.'
+          },
+          {
+            peso: 12,
+            pesoTipo: 'high',
+            item: 'Sondar o motivo de inadimplência',
+            criterio:
+              'Considerar não conforme quando atendente não sondar o motivo de inadimplência, não fazer perguntas assertivas e o cliente não verbalizar por conta própria.'
+          },
+          {
+            peso: 12,
+            pesoTipo: 'high',
+            item: 'Explorar as opções de negociação',
+            criterio:
+              'Considerar não conforme quando atendente não ofertar alternativas de negociação existentes para o contrato. Não ofertar as alternativas de negociação existentes para o contrato (Acordo de atualização dos valores em aberto; Pagamento parcial, se elegível e com a premissa da parcela mais atrasada; Acordo de quitação com Quita+ — mediante a manifestação do cliente; Acordo de atualização com Quita+, se elegível; Extensão/Prorrogação — mediante a elegibilidade e manifestação do cliente; Renegociação — mediante a elegibilidade e manifestação do cliente).'
+          },
+          {
+            peso: 12,
+            pesoTipo: 'high',
+            item: 'Oferta de desconto progressivo',
+            criterio:
+              'Considerar não conforme quando o desconto for concedido imediatamente sem objeção por parte do cliente. Ou quando há objeção do cliente e o desconto não é disponibilizado, não se deve apenas ofertar desconto e sim verbalizar valor com desconto. Deve-se apresentar valor com desconto sempre que não houver fechamento de acordo.'
+          },
+          {
+            peso: 10,
+            pesoTipo: 'mid',
+            item: 'Oferta de devolução Amigável',
+            criterio:
+              'Quando não realizar a oferta de devolução amigável. Ou quando apenas apresentar superficialmente, sem explicar suas vantagens (Obrigatório sempre que não for possível obter uma previsão).'
+          },
+          {
+            peso: 8,
+            pesoTipo: 'mid',
+            item: 'Urgência no pagamento',
+            criterio:
+              "Quando não ofertar o envio do boleto imediato à apresentação da dívida ('Posso enviar o boleto para hoje?')."
+          }
+        ]
+      },
+      {
+        id: 'bloco2-parte-b',
+        titulo: 'PARTE B: Condução',
+        subtitulo:
+          'O operador deve conduzir o atendimento utilizando comunicação clara, objetiva e profissional, mantendo um tom de voz cordial, calmo e respeitoso durante toda a interação. É esperado que demonstre empatia pela situação do cliente, reconhecendo suas colocações, criando conexão e conduzindo a conversa de forma humanizada, garantindo compreensão das informações e favorecendo um diálogo produtivo.',
+        rows: [
+          {
+            peso: 2,
+            pesoTipo: 'low',
+            item: 'Comunicação e linguagem — Clara / Objetiva / Evitar jargões e termos inadequados',
+            criterio:
+              'Considerar não conforme quando a linguagem não é clara, contém termos técnicos difíceis, gírias, gerundismo, informalidade que prejudicam o entendimento do cliente ou terceiro responsável pelo pagamento.'
+          },
+          {
+            peso: 2,
+            pesoTipo: 'low',
+            item: 'Tom de voz e Ritmo',
+            criterio:
+              'Considerar não conforme quando se percebe que o tom de voz não é amigável e respeitoso, manifestando grosseria, impaciência, rapidez excessiva e um estilo mecanizado por parte do atendente.'
+          },
+          {
+            peso: 2,
+            pesoTipo: 'low',
+            item: 'Empatia — Demonstrar cordialidade / Mostrar compreensão da situação do cliente / Escuta ativa',
+            criterio:
+              'Considerar não conforme quando identificada situações no qual o cliente ou terceiro responsável pelo pagamento é ignorado, falta de compreensão pela situação e sentimento do cliente ou terceiro responsável pelo pagamento, interrupções constantes, não escutar ativamente o cliente ou terceiro responsável pelo pagamento está informando e minimizar as informações passadas.'
+          },
+          {
+            peso: 2,
+            pesoTipo: 'low',
+            item: 'Gerenciar tempo de resposta ao cliente',
+            criterio:
+              'Considerar não conforme quando identificado que o atendimento não foi ágil ou com pausas excessivas sem retorno dentro do limite estabelecido de até 30 segundos.'
+          }
+        ]
+      }
+    ],
     rows: [
-      { peso: 2, pesoTipo: 'low', item: 'Parcelas em atraso', criterio: 'Não verbalizar o(s) número(s) da(s) parcela(s) em aberto.' },
-      { peso: 2, pesoTipo: 'low', item: 'Dia do vencimento e dias em atraso', criterio: 'Não informar o dia e mês de vencimento da parcela mais antiga e o total de dias de atraso decorridos.' },
-      { peso: 3, pesoTipo: 'low', item: 'Valor atualizado', criterio: 'Não informar o valor da dívida atualizada com juros moratórios e multas contratuais.' },
-      { peso: 16, pesoTipo: 'high', item: 'Sondar o motivo de inadimplência', criterio: 'Não realizar a sondagem adequada, utilizando perguntas assertivas investigando a causa real da inadimplência.' },
-      { peso: 16, pesoTipo: 'high', item: 'Explorar opções de negociação', criterio: 'Não considerar histórico do cliente e deixar de ofertar as alternativas existentes (Quita+, devolução amigável, extensão, renegociação).' },
-      { peso: 12, pesoTipo: 'mid', item: 'Oferta de desconto progressivo', criterio: 'Conceder o desconto máximo de primeira sem contrapartida de data do cliente, ou deixar de aplicar desconto onde havia margem autorizada.' },
-      { peso: 4, pesoTipo: 'low', item: 'Comunicação e linguagem', criterio: 'Uso de linguagem confusa, termos técnicos excessivos, gírias, gerundismo ou postura robotizada.' },
-      { peso: 2, pesoTipo: 'low', item: 'Tom de voz e ritmo', criterio: 'Tom ríspido, impaciente, rapidez excessiva ou estilo mecanizado desprovido de cordialidade.' },
-      { peso: 2, pesoTipo: 'low', item: 'Empatia e escuta ativa', criterio: 'Ignorar o relato do cliente, falta de compreensão pela situação, interrupções constantes ou minimizar problemas expostos.' },
-      { peso: 2, pesoTipo: 'low', item: 'Gerenciar tempo de resposta (Mudo)', criterio: 'Pausas em silêncio absoluto sem retorno a cada 30 segundos ou retenção injustificada superior a 5 minutos.' }
+      {
+        peso: 2,
+        pesoTipo: 'low',
+        item: 'Parcelas em atraso',
+        criterio:
+          'Considerar não conforme quando atendente não verbalizar qual(is) a(s) parcela(s) em aberto.'
+      },
+      {
+        peso: 2,
+        pesoTipo: 'low',
+        item: 'Dia do vencimento da parcela / dias em atraso',
+        criterio:
+          'Considerar não conforme quando atendente não informar o dia e mês de vencimento da parcela mais antiga e total de dias em atraso.'
+      },
+      {
+        peso: 2,
+        pesoTipo: 'low',
+        item: 'Valor atualizado',
+        criterio:
+          'Considerar não conforme quando atendente não informar o valor da dívida atualizada.'
+      },
+      {
+        peso: 12,
+        pesoTipo: 'high',
+        item: 'Sondar o motivo de inadimplência',
+        criterio:
+          'Considerar não conforme quando atendente não sondar o motivo de inadimplência, não fazer perguntas assertivas e o cliente não verbalizar por conta própria.'
+      },
+      {
+        peso: 12,
+        pesoTipo: 'high',
+        item: 'Explorar as opções de negociação',
+        criterio:
+          'Considerar não conforme quando atendente não ofertar alternativas de negociação existentes para o contrato. Não ofertar as alternativas de negociação existentes para o contrato (Acordo de atualização dos valores em aberto; Pagamento parcial, se elegível e com a premissa da parcela mais atrasada; Acordo de quitação com Quita+ — mediante a manifestação do cliente; Acordo de atualização com Quita+, se elegível; Extensão/Prorrogação — mediante a elegibilidade e manifestação do cliente; Renegociação — mediante a elegibilidade e manifestação do cliente).'
+      },
+      {
+        peso: 12,
+        pesoTipo: 'high',
+        item: 'Oferta de desconto progressivo',
+        criterio:
+          'Considerar não conforme quando o desconto for concedido imediatamente sem objeção por parte do cliente. Ou quando há objeção do cliente e o desconto não é disponibilizado, não se deve apenas ofertar desconto e sim verbalizar valor com desconto. Deve-se apresentar valor com desconto sempre que não houver fechamento de acordo.'
+      },
+      {
+        peso: 10,
+        pesoTipo: 'mid',
+        item: 'Oferta de devolução Amigável',
+        criterio:
+          'Quando não realizar a oferta de devolução amigável. Ou quando apenas apresentar superficialmente, sem explicar suas vantagens (Obrigatório sempre que não for possível obter uma previsão).'
+      },
+      {
+        peso: 8,
+        pesoTipo: 'mid',
+        item: 'Urgência no pagamento',
+        criterio:
+          "Quando não ofertar o envio do boleto imediato à apresentação da dívida ('Posso enviar o boleto para hoje?')."
+      },
+      {
+        peso: 2,
+        pesoTipo: 'low',
+        item: 'Comunicação e linguagem — Clara / Objetiva / Evitar jargões e termos inadequados',
+        criterio:
+          'Considerar não conforme quando a linguagem não é clara, contém termos técnicos difíceis, gírias, gerundismo, informalidade que prejudicam o entendimento do cliente ou terceiro responsável pelo pagamento.'
+      },
+      {
+        peso: 2,
+        pesoTipo: 'low',
+        item: 'Tom de voz e Ritmo',
+        criterio:
+          'Considerar não conforme quando se percebe que o tom de voz não é amigável e respeitoso, manifestando grosseria, impaciência, rapidez excessiva e um estilo mecanizado por parte do atendente.'
+      },
+      {
+        peso: 2,
+        pesoTipo: 'low',
+        item: 'Empatia — Demonstrar cordialidade / Mostrar compreensão da situação do cliente / Escuta ativa',
+        criterio:
+          'Considerar não conforme quando identificada situações no qual o cliente ou terceiro responsável pelo pagamento é ignorado, falta de compreensão pela situação e sentimento do cliente ou terceiro responsável pelo pagamento, interrupções constantes, não escutar ativamente o cliente ou terceiro responsável pelo pagamento está informando e minimizar as informações passadas.'
+      },
+      {
+        peso: 2,
+        pesoTipo: 'low',
+        item: 'Gerenciar tempo de resposta ao cliente',
+        criterio:
+          'Considerar não conforme quando identificado que o atendimento não foi ágil ou com pausas excessivas sem retorno dentro do limite estabelecido de até 30 segundos.'
+      }
     ]
   },
   {
     id: 'bloco3',
     titulo: 'Bloco 3 · Encerramento, Antifraude & Sanções',
-    subtitulo: 'Instruções de segurança contra golpes e consequências legais',
+    subtitulo:
+      'Etapa final do atendimento, onde ocorre as confirmações e encerramento da interação. É esperado o reforço das condições acordadas, a confirmação do aceite do cliente, clareza nas orientações sobre baixas ou próximos passos. Encerrando com agradecimento e cordialidade.',
     rows: [
-      { peso: 11, pesoTipo: 'mid', item: 'Orientações Antifraude', criterio: 'Não informar as orientações antifraude obrigatórias (início 34191, sem Pix/TED, Banco GM/Itaú). Aplicável tanto em Sucesso quanto em Insucesso.' },
-      { peso: 11, pesoTipo: 'mid', item: 'Sanções pelo não pagamento', criterio: 'Não comunicar ao cliente ou terceiro as consequências decorrentes da manutenção do atraso (Serasa, juros 0,433% a.d., busca e apreensão).' },
-      { peso: 5, pesoTipo: 'low', item: 'Dados da negociação formalizada', criterio: 'Quando houver acordo, não confirmar valor exato acordado, vencimento (dia/mês) e canal de disponibilização do boleto (WhatsApp/E-mail).' },
-      { peso: 2, pesoTipo: 'low', item: 'Informar canais e horários oficiais', criterio: 'Não repassar os canais de retorno (0800 056 2410 e WhatsApp) e horários de funcionamento (Seg-Sex 08h-20h / Sáb 08h-14h).' }
+      {
+        peso: 5,
+        pesoTipo: 'low',
+        item: 'Dados da negociação — (Valor / Vencimento / Canal de recebimento do boleto)',
+        criterio:
+          'Considerar não conforme quando atendente não informar o valor acordado, vencimento (Dia/mês) e canal pelo qual será disponibilizado boleto, apenas para casos de fechamento de acordo. Considerar conforme quando não houver fechamento claro de acordo.'
+      },
+      {
+        peso: 10,
+        pesoTipo: 'mid',
+        item: 'Antifraude',
+        criterio:
+          'ITENS ANTIFRAUDE — CONSIDERAR NÃO CONFORME QUANDO: Não informar as orientações antifraude — Banco emissor / Código de barras inicial / Banco Beneficiário / Dados pessoais.'
+      },
+      {
+        peso: 10,
+        pesoTipo: 'mid',
+        item: 'Sanções pelo não pagamento: Sucesso e Insucesso',
+        criterio:
+          'Conforme: Avaliar se o atendente informa as consequências do não pagamento: juros e multas, ligações diárias, honorários, restrição no nome do cliente, alienação, possível ajuizamento e perda da campanha de desconto. Não conforme: caso não informe as sanções ou informe de forma incompleta.'
+      },
+      {
+        peso: 2,
+        pesoTipo: 'low',
+        item: 'Informar canais de atendimento',
+        criterio:
+          'Conforme: Avaliar se o atendente informa o telefone do escritório 0800 e passa o número do WhatsApp e o horário de funcionamento de segunda a sexta das 08:00 às 20:00 e sábado das 08:00 às 14:00. Não conforme: caso atendente informe de forma incompleta ou parcial telefone ou não informe o 0800 e WhatsApp.'
+      }
     ]
   },
   {
     id: 'bloco4',
-    titulo: 'Bloco 4 · Não Conformidade Grave (NCG - Zera a Ligação: 0 Pts)',
-    subtitulo: 'Erros capitais que anulam integralmente a avaliação de qualidade',
+    titulo: 'Bloco 4 · Não Conformidade Grave (NCG — Zera a Ligação)',
+    subtitulo:
+      'Não se espera a identificação de NCGs, pois a operação deverá seguir os procedimentos e normas da Chevrolet Serviços Financeiros.',
     isNCG: true,
+    partes: [
+      {
+        id: 'bloco4-ncg',
+        titulo: 'NCG (Zera a ligação — Peso 100 cada)',
+        subtitulo:
+          'Ocorrências críticas que zeram integralmente a pontuação da monitoria.',
+        rows: [
+          {
+            peso: 'NCG',
+            pesoLabel: 'NCG (100)',
+            pesoTipo: 'ncg',
+            item: 'Não realizar confirmação positiva — Seis dígitos do CPF + Pergunta de Segurança',
+            criterio:
+              'Considerar não conforme se o atendente não realizar a confirmação do CPF/CNPJ (6 dígitos) e uma das perguntas de segurança (modelo, ano do veículo ou dois últimos dígitos da placa do carro).'
+          },
+          {
+            peso: 'NCG',
+            pesoLabel: 'NCG (100)',
+            pesoTipo: 'ncg',
+            item: 'Ofensas ao cliente',
+            criterio:
+              'Não conforme: Avalia se o atendente demonstra qualquer comportamento que mostre falta de postura durante o atendimento. Utilizando palavras, expressões ou comentários inadequados. Ofendendo moralmente a imagem do cliente (mesmo ele não tenha ouvido), utilizando palavras de baixo calão, constrangimento, ironia, ameaças, causando desconforto ou irritabilidade ao cliente. Conforme: avaliar se tratou o cliente sem ofensas.'
+          },
+          {
+            peso: 'NCG',
+            pesoLabel: 'NCG (100)',
+            pesoTipo: 'ncg',
+            item: 'Conduta Inadequada no Atendimento — Postura',
+            criterio:
+              'Não conforme: Desliga na cara do cliente, sem aviso prévio ou justificativa. Eleva o tom de voz, responde de forma ríspida, sarcástica ou irônica. Interrompe o cliente de maneira abrupta, sem permitir que ele conclua o raciocínio. Falta com respeito, usa expressões inapropriadas ou demonstra impaciência. Encerra o atendimento sem cordialidade. Conforme: Avaliar se o atendente mantém tom de voz calmo e cordial, mesmo diante de clientes exaltados. Não interrompe o cliente de forma brusca e espera o momento adequado para responder. Encerra a ligação com educação, agradecendo o contato.'
+          },
+          {
+            peso: 'NCG',
+            pesoLabel: 'NCG (100)',
+            pesoTipo: 'ncg',
+            item: 'Forneceu garantias indevidas de serviços e/ou benefícios',
+            criterio:
+              'Não conforme: avaliar se o atendente garantiu informações que fogem de sua alçada, como: prazos menores, aumento de limite, novas linhas de crédito etc. Conforme: avaliar se o atendente forneceu as informações corretas.'
+          },
+          {
+            peso: 'NCG',
+            pesoLabel: 'NCG (100)',
+            pesoTipo: 'ncg',
+            item: 'Tabulação Correta do Atendimento',
+            criterio:
+              'Considerar como conforme: Registra corretamente o tipo de atendimento e o resultado da ligação, conforme os códigos e procedimentos da empresa. Preenche todos os campos obrigatórios no sistema antes de finalizar o atendimento. Utiliza o motivo de contato adequado e mantém a coerência entre o registro e o que foi tratado na ligação.'
+          }
+        ]
+      },
+      {
+        id: 'bloco4-ncb',
+        titulo: 'NCB · Não Conformidade Básica',
+        subtitulo:
+          'Utilizado quando o item apontar como ação com necessidade de atuação, mas não a fim de zerar a monitoria.',
+        badgeText: 'Peso 40 · Não Zera',
+        isNCB: true,
+        rows: [
+          {
+            peso: 'NCB',
+            pesoLabel: 'NCB (40)',
+            pesoTipo: 'ncb',
+            item: 'Termos Técnicos',
+            criterio:
+              "Considerar não conforme se o atendente utilizar termos técnicos internos durante a negociação ou apresentar argumentações inadequadas ao cliente, como: 'Você recebeu boletagem.', 'O sistema não permite.', 'O sistema bloqueou.' Outros termos operacionais internos."
+          }
+        ]
+      }
+    ],
     rows: [
-      { peso: 'NCG', pesoTipo: 'ncg', item: 'Não realizar confirmação positiva', criterio: 'Não realizar a confirmação dos 6 primeiros dígitos do CPF/CNPJ + 1 pergunta de segurança vigente (modelo, ano ou 2 últimos dígitos da placa do veículo).' },
-      { peso: 'NCG', pesoTipo: 'ncg', item: 'Ofensas ou desrespeito ao cliente', criterio: 'Atitudes de grosseria, deboche, xingamentos, difamação, constrangimento ou postura invasiva que incomode o interlocutor.' },
-      { peso: 'NCG', pesoTipo: 'ncg', item: 'Tabulação incorreta no discador/CRM', criterio: 'Registrar tabulação no sistema divergente do conteúdo real ocorrido na ligação (ex: tabular 508 Queda após diálogo com dados confirmados).' },
-      { peso: 'NCG', pesoTipo: 'ncg', item: 'Garantias e promessas indevidas', criterio: 'Prometer abonos, cancelamento de gravame sem quitação ou campanhas inexistentes sem aval prévio da GM Financial, gerando ônus financeiro ao credor.' }
+      {
+        peso: 'NCG',
+        pesoLabel: 'NCG (100)',
+        pesoTipo: 'ncg',
+        item: 'Não realizar confirmação positiva — Seis dígitos do CPF + Pergunta de Segurança',
+        criterio:
+          'Considerar não conforme se o atendente não realizar a confirmação do CPF/CNPJ (6 dígitos) e uma das perguntas de segurança (modelo, ano do veículo ou dois últimos dígitos da placa do carro).'
+      },
+      {
+        peso: 'NCG',
+        pesoLabel: 'NCG (100)',
+        pesoTipo: 'ncg',
+        item: 'Ofensas ao cliente',
+        criterio:
+          'Não conforme: Avalia se o atendente demonstra qualquer comportamento que mostre falta de postura durante o atendimento. Utilizando palavras, expressões ou comentários inadequados. Ofendendo moralmente a imagem do cliente (mesmo ele não tenha ouvido), utilizando palavras de baixo calão, constrangimento, ironia, ameaças, causando desconforto ou irritabilidade ao cliente. Conforme: avaliar se tratou o cliente sem ofensas.'
+      },
+      {
+        peso: 'NCG',
+        pesoLabel: 'NCG (100)',
+        pesoTipo: 'ncg',
+        item: 'Conduta Inadequada no Atendimento — Postura',
+        criterio:
+          'Não conforme: Desliga na cara do cliente, sem aviso prévio ou justificativa. Eleva o tom de voz, responde de forma ríspida, sarcástica ou irônica. Interrompe o cliente de maneira abrupta, sem permitir que ele conclua o raciocínio. Falta com respeito, usa expressões inapropriadas ou demonstra impaciência. Encerra o atendimento sem cordialidade. Conforme: Avaliar se o atendente mantém tom de voz calmo e cordial, mesmo diante de clientes exaltados. Não interrompe o cliente de forma brusca e espera o momento adequado para responder. Encerra a ligação com educação, agradecendo o contato.'
+      },
+      {
+        peso: 'NCG',
+        pesoLabel: 'NCG (100)',
+        pesoTipo: 'ncg',
+        item: 'Forneceu garantias indevidas de serviços e/ou benefícios',
+        criterio:
+          'Não conforme: avaliar se o atendente garantiu informações que fogem de sua alçada, como: prazos menores, aumento de limite, novas linhas de crédito etc. Conforme: avaliar se o atendente forneceu as informações corretas.'
+      },
+      {
+        peso: 'NCG',
+        pesoLabel: 'NCG (100)',
+        pesoTipo: 'ncg',
+        item: 'Tabulação Correta do Atendimento',
+        criterio:
+          'Considerar como conforme: Registra corretamente o tipo de atendimento e o resultado da ligação, conforme os códigos e procedimentos da empresa. Preenche todos os campos obrigatórios no sistema antes de finalizar o atendimento. Utiliza o motivo de contato adequado e mantém a coerência entre o registro e o que foi tratado na ligação.'
+      },
+      {
+        peso: 'NCB',
+        pesoLabel: 'NCB (40)',
+        pesoTipo: 'ncb',
+        item: 'Termos Técnicos',
+        criterio:
+          "Considerar não conforme se o atendente utilizar termos técnicos internos durante a negociação ou apresentar argumentações inadequadas ao cliente, como: 'Você recebeu boletagem.', 'O sistema não permite.', 'O sistema bloqueou.' Outros termos operacionais internos."
+      }
     ]
   }
 ];
@@ -565,7 +921,7 @@ export const TABULACOES_DATA: TabulacaoItem[] = [
     iconeTipo: 'shield-alert',
     observacao: 'Para casos em que o cliente informar que o financiamento foi uma fraude realizada, com envio de evidências.',
     quandoUsar: 'Quando o interlocutor relatar não reconhecer a compra ou financiamento do veículo e informar suspeita de contratação indevida por estelionato/golpe.',
-    restricoes: 'Orientar registro imediato de Boletim de Ocorrência policial e envio ao e-mail documentos.cac@central.gmfinancial.com. Sinalizar à supervisão imediatamente.',
+    restricoes: 'Orientar registro imediato de Boletim de Ocorrência policial e envio aos e-mails oficiais de evidências: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com. Sinalizar à supervisão imediatamente.',
     riscoNCG: true
   },
   {
@@ -574,7 +930,7 @@ export const TABULACOES_DATA: TabulacaoItem[] = [
     iconeTipo: 'receipt',
     observacao: 'Cliente informa que já realizou o pagamento.',
     quandoUsar: 'Cliente informa que já realizou o pagamento da(s) parcela(s) em aberto ou quando solicitar realocação de parcela.',
-    restricoes: 'Checar se pago há menos de 2 dias úteis (aguardar compensação) ou mais de 2 dias úteis (solicitar envio do comprovante autenticado para documentos.cac).',
+    restricoes: 'Checar se pago há menos de 2 dias úteis (aguardar compensação) ou mais de 2 dias úteis / suspeita de fraude (solicitar envio do comprovante autenticado e boleto pago para atendimento.gmac@bulgarellidig.com.br e documentos.cac).',
     riscoNCG: false
   },
   {
@@ -1072,3 +1428,4 @@ export const DICAS_ARGUMENTACAO: DicaArgumentacao[] = [
     tags: ['Silêncio Estratégico', 'Pausa Decisiva', 'Autocontrole', 'Fechamento']
   }
 ];
+

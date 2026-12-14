@@ -65,11 +65,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
       {isOpen && (
         <div className="p-4 sm:p-5 bg-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-nomeCliente" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <User className="w-3.5 h-3.5 text-slate-400" />
               Nome do Cliente:
             </label>
             <input
+              id="dv-nomeCliente"
               type="text"
               value={vars.nomeCliente}
               onChange={(e) => handleChange('nomeCliente', e.target.value)}
@@ -79,11 +80,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-primeiroNomeOperador" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <User className="w-3.5 h-3.5 text-slate-400" />
               Seu Primeiro Nome (Operador):
             </label>
             <input
+              id="dv-primeiroNomeOperador"
               type="text"
               value={vars.primeiroNomeOperador}
               onChange={(e) => handleChange('primeiroNomeOperador', e.target.value)}
@@ -93,11 +95,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-modeloVeiculo" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <Car className="w-3.5 h-3.5 text-slate-400" />
               Modelo do Veículo:
             </label>
             <input
+              id="dv-modeloVeiculo"
               type="text"
               value={vars.modeloVeiculo}
               onChange={(e) => handleChange('modeloVeiculo', e.target.value)}
@@ -107,11 +110,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-parcelasAtraso" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-slate-400" />
               Parcelas Vencidas:
             </label>
             <input
+              id="dv-parcelasAtraso"
               type="text"
               value={vars.parcelasAtraso}
               onChange={(e) => handleChange('parcelasAtraso', e.target.value)}
@@ -121,11 +125,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-vencimentoOriginal" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-slate-400" />
               Vencimento Original Antigo:
             </label>
             <input
+              id="dv-vencimentoOriginal"
               type="text"
               value={vars.vencimentoOriginal}
               onChange={(e) => handleChange('vencimentoOriginal', e.target.value)}
@@ -135,11 +140,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-diasAtraso" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-slate-400" />
               Dias em Atraso:
             </label>
             <input
+              id="dv-diasAtraso"
               type="text"
               value={vars.diasAtraso}
               onChange={(e) => handleChange('diasAtraso', e.target.value)}
@@ -149,11 +155,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-valorAtualizado" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <DollarSign className="w-3.5 h-3.5 text-slate-400" />
               Valor Atualizado Total (R$):
             </label>
             <input
+              id="dv-valorAtualizado"
               type="text"
               value={vars.valorAtualizado}
               onChange={(e) => handleChange('valorAtualizado', e.target.value)}
@@ -163,11 +170,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-valorAcordo" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <DollarSign className="w-3.5 h-3.5 text-slate-400" />
               Valor com Acordo (R$):
             </label>
             <input
+              id="dv-valorAcordo"
               type="text"
               value={vars.valorAcordo}
               onChange={(e) => handleChange('valorAcordo', e.target.value)}
@@ -177,11 +185,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-dataAcordo" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-slate-400" />
               Data do Acordo (Vencimento):
             </label>
             <input
+              id="dv-dataAcordo"
               type="text"
               value={vars.dataAcordo}
               onChange={(e) => handleChange('dataAcordo', e.target.value)}
@@ -191,10 +200,11 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1">
+            <label htmlFor="dv-canalEnvio" className="block text-slate-600 font-semibold mb-1">
               Canal de Envio do Boleto:
             </label>
             <select
+              id="dv-canalEnvio"
               value={vars.canalEnvio}
               onChange={(e) => handleChange('canalEnvio', e.target.value as 'WhatsApp' | 'E-mail')}
               className="w-full px-2.5 py-1.5 rounded-md border border-slate-300 focus:outline-none focus:border-blue-500 text-slate-900 bg-slate-50/50"
@@ -205,11 +215,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-emailCliente" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <Mail className="w-3.5 h-3.5 text-slate-400" />
               E-mail do Cliente:
             </label>
             <input
+              id="dv-emailCliente"
               type="text"
               value={vars.emailCliente}
               onChange={(e) => handleChange('emailCliente', e.target.value)}
@@ -219,11 +230,12 @@ export const DynamicVariablesBar: React.FC<DynamicVariablesBarProps> = ({ vars, 
           </div>
 
           <div>
-            <label className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
+            <label htmlFor="dv-telefoneCliente" className="block text-slate-600 font-semibold mb-1 flex items-center gap-1">
               <Phone className="w-3.5 h-3.5 text-slate-400" />
               Telefone WhatsApp:
             </label>
             <input
+              id="dv-telefoneCliente"
               type="text"
               value={vars.telefoneCliente}
               onChange={(e) => handleChange('telefoneCliente', e.target.value)}

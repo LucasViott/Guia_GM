@@ -99,19 +99,20 @@ export const ScriptReceptivoView: React.FC<ScriptReceptivoViewProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 space-y-3">
             <QualityAlertBox
               alert={{
                 title: 'Confirmação Positiva no Receptivo',
-                badge: 'NCG - Zera (0)',
+                badge: 'NCG (100) / -1 Pt',
                 type: 'critical',
-                pointsDeduction: 'Zera a chamada se falhar',
+                pointsDeduction: 'Zera (NCG 100) na confirmação | -1 pt por item de abertura',
                 items: [
-                  'Pedir nome completo e 6 primeiros dígitos do CPF do titular.',
-                  'Aplicar 1 pergunta de segurança (modelo, ano ou final da placa).',
-                  'Falar seu primeiro nome e Bulgarelli Advogados.',
-                  'Informar que o contato é em nome da GM Financial.',
-                  'Avisar que o contato é gravado.'
+                  'Confirmar 6 primeiros dígitos do CPF + 1 pergunta de segurança (modelo, ano ou final da placa) [NCG 100].',
+                  'Confirmar nome completo do cliente ou responsável (-1 pt).',
+                  'Falar seu primeiro nome no início (-1 pt).',
+                  'Informar Bulgarelli e separar do credor GM Financial (-1 pt).',
+                  'Avisar que o contato é gravado/monitorado (-1 pt).',
+                  'Confirmar telefone e e-mail do cliente durante o atendimento (-1 pt).'
                 ]
               }}
             />
@@ -331,17 +332,29 @@ export const ScriptReceptivoView: React.FC<ScriptReceptivoViewProps> = ({
               onCopySuccess={() => onToast('Encerramento receptivo copiado!')}
             />
           </div>
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 space-y-3">
             <QualityAlertBox
               alert={{
-                title: 'Encerramento Receptivo',
-                badge: '-5 Pts',
+                title: 'Antifraude & Canais (Receptivo)',
+                badge: '-12 Pts Total',
                 type: 'warning',
+                pointsDeduction: '-10 pts (Antifraude) + -2 pts (Canais)',
                 items: [
-                  'Informar canais oficiais (0800 056 2410 e WhatsApp).',
-                  'Alertar sobre Beneficiário oficial BANCO GM S/A.',
-                  'Não direcionar ao CAC pagamentos com menos de 2 dias.',
-                  'Agradecer cordialmente e registrar a tabulação imediata no CSLOG.'
+                  'Antifraude (-10 pts): Banco Itaú (34191), Beneficiário BANCO GM S/A e dados pessoais / senha CPF.',
+                  'Informar canais e horários (-2 pts): 0800 056 2410, WhatsApp (11) 3185-8052, Seg-Sex 08:00 às 20:00 e Sáb 08:00 às 14:00.',
+                  'Não direcionar ao CAC pagamentos com menos de 2 dias úteis.'
+                ]
+              }}
+            />
+            <QualityAlertBox
+              alert={{
+                title: 'Tabulação & Termos Técnicos',
+                badge: 'NCG 100 / NCB 40',
+                type: 'critical',
+                pointsDeduction: 'NCG (100 - Zera) | NCB (-40 pts)',
+                items: [
+                  'NCG · Tabulação (100): registrar corretamente o tipo/resultado da ligação no CSLOG com todos os campos preenchidos.',
+                  'NCB · Termos Técnicos (40): evitar termos internos ("boletagem", "sistema não permite", "sistema bloqueou").'
                 ]
               }}
             />

@@ -226,6 +226,7 @@ export default function App() {
             return (
               <button
                 key={item.id}
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => {
                   setActiveTab(item.id);
                   setSearchQuery('');
@@ -268,6 +269,8 @@ export default function App() {
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               className="p-1.5 rounded-lg text-slate-600 dark:text-white hover:text-slate-900 dark:hover:text-blue-200 hover:bg-slate-100/80 dark:hover:bg-[#162750] transition-colors"
               title={isSidebarOpen ? 'Ocultar menu lateral' : 'Expandir menu lateral'}
+              aria-label={isSidebarOpen ? 'Ocultar menu lateral' : 'Expandir menu lateral'}
+              aria-expanded={isSidebarOpen}
             >
               {isSidebarOpen ? (
                 <PanelLeftClose className="w-5 h-5" />
@@ -281,7 +284,7 @@ export default function App() {
               style={{ backgroundColor: '#ffffff' }}
             >
               <img
-                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Gm_financial_logo.svg/3840px-Gm_financial_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+                src="/assets/logo-gm-financial.png"
                 alt="GM Financial"
                 className="h-5 sm:h-6 w-auto object-contain shrink-0"
                 style={{ backgroundColor: '#fffefe' }}
@@ -298,12 +301,14 @@ export default function App() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Pesquisar em todo o guia"
               placeholder="Pesquise em todo o guia: Antifraude, CAMEC, Ajuizamento, Desconto, 508, Quita+... (Ctrl+K)"
               className="w-full pl-9 pr-8 py-1.5 text-xs rounded-lg border border-slate-300/90 dark:border-[#234584] focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-400/20 bg-white/80 dark:bg-[#09142e] focus:bg-white dark:focus:bg-[#0f1f42] text-slate-900 dark:text-white transition-all placeholder:text-slate-400 dark:placeholder:text-blue-200/60 shadow-2xs"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
+                aria-label="Limpar pesquisa"
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-blue-300 hover:text-slate-600 dark:hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
@@ -322,6 +327,7 @@ export default function App() {
               }}
               className="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300 dark:border-[#234584] bg-white/90 dark:bg-[#162750] text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-[#1e3a6e] transition-all cursor-pointer shadow-2xs flex items-center gap-1.5 text-xs font-bold"
               title={isDarkMode ? 'Alternar para Modo Claro' : 'Alternar para Modo Escuro'}
+              aria-label={isDarkMode ? 'Alternar para Modo Claro' : 'Alternar para Modo Escuro'}
             >
               {isDarkMode ? (
                 <>
@@ -338,6 +344,7 @@ export default function App() {
 
             <button
               onClick={() => setIsMuralOpen(true)}
+              aria-label="Abrir Mural & Destaques"
               className="px-3 py-1.5 rounded-lg bg-blue-50/90 hover:bg-blue-100 border border-blue-200/90 text-blue-700 dark:text-white dark:bg-[#162750] dark:border-[#234584] dark:hover:bg-[#1e3a6e] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shadow-2xs"
             >
               <Bell className="w-3.5 h-3.5 text-blue-600 dark:text-blue-300" />
@@ -367,6 +374,11 @@ export default function App() {
               <SearchResultsView
                 query={searchQuery}
                 onClear={() => setSearchQuery('')}
+                onNavigateToTab={(tab, stageId) => {
+                  setActiveTab(tab);
+                  if (stageId) setActiveStage(stageId);
+                  setSearchQuery('');
+                }}
               />
             ) : (
               <>

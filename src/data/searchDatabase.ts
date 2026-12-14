@@ -995,6 +995,21 @@ export function getAllSearchItems(): GlobalSearchItem[] {
   // Adicionar Monitoria & Qualidade
   MONITORIA_DATA.forEach(bloco => {
     bloco.rows.forEach((r, idx) => {
+      const subtitle =
+        r.peso === 'NCG'
+          ? 'NCG (100) - Não Conformidade Grave'
+          : r.peso === 'NCB'
+          ? 'NCB (40) - Não Conformidade Básica'
+          : `Peso ${r.peso}`;
+      const badge =
+        r.peso === 'NCG'
+          ? r.pesoLabel || 'NCG (100)'
+          : r.peso === 'NCB'
+          ? r.pesoLabel || 'NCB (40)'
+          : `Peso ${r.peso}`;
+      const pesoTag =
+        r.peso === 'NCG' ? 'ncg' : r.peso === 'NCB' ? 'ncb' : `peso ${r.peso}`;
+
       items.push({
         id: `mon-${bloco.id}-${idx}`,
         category: 'monitoria',
@@ -1002,10 +1017,10 @@ export function getAllSearchItems(): GlobalSearchItem[] {
         categoryIcon: 'Scale',
         tabTarget: 'monitoria',
         title: `${bloco.titulo} · ${r.item}`,
-        subtitle: r.peso === 'NCG' ? 'NCG - Não Conformidade Grave' : `Peso ${r.peso}`,
+        subtitle,
         content: `Critério Avaliado: ${r.criterio}. Bloco: ${bloco.subtitulo}.`,
-        tags: ['monitoria', 'qualidade', 'criterio', r.peso === 'NCG' ? 'ncg' : `peso ${r.peso}`, r.item.toLowerCase()],
-        badge: r.peso === 'NCG' ? 'NCG' : `Peso ${r.peso}`,
+        tags: ['monitoria', 'qualidade', 'criterio', pesoTag, r.item.toLowerCase()],
+        badge,
         extraInfo: r.criterio
       });
     });

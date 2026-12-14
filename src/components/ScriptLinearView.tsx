@@ -189,17 +189,16 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
               <div className="lg:col-span-4">
                 <QualityAlertBox
                   alert={{
-                    title: 'Confirmação Positiva (NCG)',
-                    badge: 'NCG - Zera (0)',
+                    title: 'Abertura & Confirmação (NCG)',
+                    badge: 'NCG (100) / -1 Pt',
                     type: 'critical',
-                    pointsDeduction: 'Zera a chamada se falhar',
+                    pointsDeduction: 'Zera (NCG 100) na confirmação | -1 pt por item de abertura',
                     items: [
-                      'Confirmar 6 primeiros dígitos do CPF/CNPJ.',
-                      'Fazer 1 pergunta de segurança (modelo do veículo, ano ou 2 últimos dígitos da placa).',
-                      'Falar seu primeiro nome (-2 pts se omitir).',
-                      'Citar Bulgarelli Advogados (-2 pts).',
-                      'Separar Bulgarelli da GM Financial (-2 pts).',
-                      'Avisar que o contato é gravado (-2 pts).'
+                      'Confirmar 6 dígitos do CPF/CNPJ + 1 pergunta de segurança (modelo, ano ou 2 últimos dígitos da placa) [NCG 100].',
+                      'Confirmar nome completo do cliente ou responsável pelo pagamento (-1 pt).',
+                      'Apresentar seu primeiro nome no início do contato (-1 pt).',
+                      'Informar escritório Bulgarelli e separar do credor GM Financial (-1 pt).',
+                      'Informar que o contato está sendo gravado/monitorado (-1 pt).'
                     ]
                   }}
                 />
@@ -215,7 +214,7 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                   Etapa 1.2 · Confirmação dos Dados Cadastrais
                 </span>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
-                  Atualização Obrigatória em 100% dos Contatos
+                  Atualização Cadastral (Telefone & E-mail Obrigatórios · Endereço Facultativo)
                 </h3>
               </div>
             </div>
@@ -224,21 +223,22 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
               <div className="lg:col-span-8">
                 <SpeechCard
                   speech={`Para mantermos seu cadastro protegido e garantir o envio correto de segundas vias e comprovantes, vamos confirmar seus dados: seu e-mail cadastrado continua sendo ${vars.emailCliente}? Este telefone ${vars.telefoneCliente} possui WhatsApp ativo para receber o código de barras e o boleto em PDF? Gostaria de adicionar outro número para recados?`}
+                  note="A confirmação de endereço passou a não ser obrigatória pela diretriz operacional. Mantenha o foco em validar Telefone (WhatsApp) e E-mail ativo para envio do boleto."
                   onCopySuccess={() => onToast('Fala cadastral copiada!')}
                 />
               </div>
               <div className="lg:col-span-4">
                 <QualityAlertBox
                   alert={{
-                    title: 'Atualização Cadastral',
-                    badge: '-2 Pts',
+                    title: 'Confirmação de Contato',
+                    badge: '-1 Pt',
                     type: 'warning',
-                    pointsDeduction: '-2 pontos por omissão',
+                    pointsDeduction: '-1 ponto se não confirmar telefone e e-mail',
                     items: [
-                      'Obrigatório em 100% dos contatos:',
-                      '1. Endereço completo com CEP',
-                      '2. Telefone válido com WhatsApp',
-                      '3. E-mail ativo para envio do PDF protegido'
+                      '1. Confirmar telefone válido de contato / WhatsApp (Obrigatório — Peso 1).',
+                      '2. Confirmar e-mail de contato durante o atendimento (Obrigatório — Peso 1).',
+                      '3. Endereço completo com CEP (Facultativo / Não Obrigatório).',
+                      '*Nota: Não confirmar endereço NÃO desconta pontos na monitoria.'
                     ]
                   }}
                 />
@@ -329,12 +329,13 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                     <QualityAlertBox
                       alert={{
                         title: 'Atenção com Terceiro',
-                        badge: 'NCG se vazar',
+                        badge: 'NCG (100) / -1 Pt',
                         type: 'critical',
+                        pointsDeduction: 'Zera (NCG 100) se não validar ou vazar dados',
                         items: [
-                          'Confirmar expressamente se responde financeiramente pelo veículo.',
-                          '6 primeiros dígitos do CPF do titular + 1 pergunta de segurança.',
-                          'Atualizar telefone e e-mail do terceiro no sistema.'
+                          'Confirmar nome completo do responsável e se responde pelo pagamento (-1 pt).',
+                          '6 primeiros dígitos do CPF do titular + 1 pergunta de segurança [NCG 100].',
+                          'Confirmar telefone e e-mail do responsável durante o atendimento (-1 pt).'
                         ]
                       }}
                     />
@@ -414,21 +415,35 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div className="lg:col-span-8">
                 <SpeechCard
-                  speech={`Sr.(a) ${vars.nomeCliente}, entramos em contato referente ao financiamento do seu veículo ${vars.modeloVeiculo}. Identificamos atraso de ${vars.diasAtraso} dias na(s) parcela(s) de número ${vars.parcelasAtraso}, com vencimento original desde ${vars.vencimentoOriginal}, totalizando o valor atualizado com encargos de R$ ${vars.valorAtualizado}. O(a) senhor(a) confirma se esta(s) parcela(s) já foi(foram) paga(s)?`}
+                  speech={`Sr.(a) ${vars.nomeCliente}, entramos em contato referente ao seu contrato de financiamento com a GM Financial. Identificamos atraso de ${vars.diasAtraso} dias na(s) parcela(s) de número ${vars.parcelasAtraso}, com vencimento original desde ${vars.vencimentoOriginal}, totalizando o valor atualizado com encargos de R$ ${vars.valorAtualizado}. Podemos realizar o envio para pagamento hoje no seu E-mail?`}
+                  note="Na apresentação da dívida NÃO é necessário verbalizar dados do veículo (marca/modelo/placa). A pergunta final padrão é: 'Podemos realizar o envio para pagamento hoje no seu E-mail?'"
                   onCopySuccess={() => onToast('Fala da apresentação do débito copiada!')}
                 />
               </div>
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-4 space-y-3">
                 <QualityAlertBox
                   alert={{
                     title: 'Verbalização Obrigatória',
-                    badge: '-7 Pts Total',
+                    badge: '-6 Pts Total',
                     type: 'warning',
-                    pointsDeduction: 'Até -7 pontos se omitir itens',
+                    pointsDeduction: 'Até -6 pontos se omitir itens do débito',
                     items: [
-                      'Verbalizar números das parcelas em aberto (-2 pts).',
-                      'Informar dia e mês da mais antiga + dias de atraso (-2 pts).',
-                      'Verbalizar valor atualizado com juros e multas (-3 pts).'
+                      'Verbalizar qual(is) a(s) parcela(s) em aberto (-2 pts).',
+                      'Informar dia e mês da parcela mais antiga + total de dias em atraso (-2 pts).',
+                      'Informar o valor da dívida atualizada (-2 pts).',
+                      'Dados do veículo NÃO precisam ser verbalizados na apresentação.'
+                    ]
+                  }}
+                />
+                <QualityAlertBox
+                  alert={{
+                    title: 'Urgência no Pagamento',
+                    badge: '-8 Pts',
+                    type: 'critical',
+                    pointsDeduction: '-8 pontos se não ofertar envio imediato',
+                    items: [
+                      'Obrigatório ofertar o envio do boleto imediato logo após apresentar a dívida.',
+                      'Finalizar perguntando: "Podemos realizar o envio para pagamento hoje no seu E-mail?"'
                     ]
                   }}
                 />
@@ -451,7 +466,7 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                 >
                   <div className="text-xs font-bold text-slate-800">Afirma que Já Pagou</div>
                   <div className="text-[11px] text-slate-500 mt-1">
-                    Verificar prazo de compensação (D+2) ou comprovante.
+                    Verificar prazo de compensação (D+2) ou evidência de fraude.
                   </div>
                 </button>
 
@@ -502,20 +517,22 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                 <div className="mt-4 p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 grid grid-cols-1 lg:grid-cols-12 gap-4">
                   <div className="lg:col-span-8">
                     <SpeechCard
-                      label="Procedimento: Cliente Alega Pagamento"
-                      speech={`Pode me confirmar a data em que o pagamento foi realizado e o valor exato pago?\n\n• Se pago há menos de 2 dias úteis: O prazo bancário de compensação é de até 48h úteis. Agradeça e aguarde a baixa sistêmica.\n• Se pago há mais de 2 dias úteis: Solicite o envio do comprovante autenticado e cópia do boleto para documentos.cac@central.gmfinancial.com com cópia ao escritório.`}
+                      label="Procedimento: Cliente Alega Pagamento / Suspeita de Fraude"
+                      speech={`Pode me confirmar a data em que o pagamento foi realizado e o valor exato pago?\n\n• Se pago há menos de 2 dias úteis: O prazo bancário de compensação é de até 48h úteis. Agradeça e aguarde a baixa sistêmica.\n• Se pago há mais de 2 dias úteis ou Suspeita de Fraude/Golpe: Solicite o envio imediato do comprovante autenticado e da cópia do boleto para os e-mails oficiais de evidências:\n  - Bulgarelli Advogados: atendimento.gmac@bulgarellidig.com.br\n  - CAC GM Financial: documentos.cac@central.gmfinancial.com\n\nNossa auditoria localizará a compensação ou abrirá apuração de segurança caso o boleto tenha sido fraudado.`}
+                      onCopySuccess={() => onToast('Fala de alega pagamento copiada!')}
                     />
                   </div>
                   <div className="lg:col-span-4">
                     <QualityAlertBox
                       alert={{
-                        title: 'Alega Pagamento',
+                        title: 'Alega Pagamento & Fraude',
                         badge: 'Registrar Data/Valor',
                         type: 'info',
                         items: [
                           'Registrar data e valor informado pelo cliente.',
+                          'Em suspeita de fraude/golpe, passar o e-mail da Bulgarelli: atendimento.gmac@bulgarellidig.com.br e documentos.cac@central.gmfinancial.com.',
                           'Avisar que ações de cobrança seguem até a baixa efetiva.',
-                          'Tabulação: ALEGA PAGAMENTO.'
+                          'Tabulação: ALEGA PAGAMENTO (ou SUSPEITA DE FRAUDE se comprovante for falso).'
                         ]
                       }}
                     />
@@ -543,12 +560,13 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                   <div className="lg:col-span-4">
                     <QualityAlertBox
                       alert={{
-                        title: 'Antifraude Obrigatório',
-                        badge: 'Regra Rígida',
+                        title: 'Antifraude & Sanções Obrigatórios',
+                        badge: '-20 Pts Total',
                         type: 'critical',
+                        pointsDeduction: '-10 pts (Antifraude) + -10 pts (Sanções)',
                         items: [
-                          'Mesmo pagando na hora, é OBRIGATÓRIO passar as instruções antifraude e sanções!',
-                          'Omitir antifraude desconta 11 pontos.'
+                          'Mesmo pagando na hora, é OBRIGATÓRIO passar as orientações antifraude (-10 pts)!',
+                          'Informar as sanções pelo não pagamento no Sucesso e Insucesso (-10 pts).'
                         ]
                       }}
                     />
@@ -607,21 +625,64 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                   onCopySuccess={() => onToast('Fala de sondagem copiada!')}
                 />
               </div>
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-4 space-y-3">
                 <QualityAlertBox
                   alert={{
-                    title: 'Sondagem & Desconto',
-                    badge: '-28 Pts Total',
+                    title: 'Sondagem, Opções & Desconto',
+                    badge: '-36 Pts Total',
                     type: 'critical',
-                    pointsDeduction: 'Omissão de sondagem: -16 pts',
+                    pointsDeduction: '-12 pts por cada item omitido',
                     items: [
-                      'Sondar o motivo real do atraso (-16 pts se omitir).',
-                      'Desconto Progressivo: Nunca dê o desconto máximo de primeira sem contrapartida de data do cliente (-12 pts).',
-                      'Sempre demonstre a economia real que o desconto traz.'
+                      'Sondar o motivo da inadimplência com perguntas assertivas (-12 pts).',
+                      'Explorar opções de negociação: Atualização, Parcial, Quita+, Extensão, Renegociação (-12 pts).',
+                      'Desconto Progressivo: não dar na 1ª sem objeção; verbalizar valor com desconto sempre que não houver acordo (-12 pts).'
+                    ]
+                  }}
+                />
+                <QualityAlertBox
+                  alert={{
+                    title: 'Devolução Amigável',
+                    badge: '-10 Pts',
+                    type: 'warning',
+                    pointsDeduction: '-10 pontos se omitir ou citar sem vantagens',
+                    items: [
+                      'Obrigatório ofertar devolução amigável sempre que não for possível obter previsão.',
+                      'Explicar detalhadamente as vantagens (não apenas citar superficialmente).'
                     ]
                   }}
                 />
               </div>
+            </div>
+
+            {/* Caixas Complementares de Monitoria: Condução (Parte B) + Postura NCG / Termos NCB */}
+            <div className="mt-5 pt-5 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <QualityAlertBox
+                alert={{
+                  title: 'Condução, Empatia & Tempo (Parte B)',
+                  badge: '-8 Pts Total',
+                  type: 'info',
+                  pointsDeduction: '-2 pontos por cada item abaixo',
+                  items: [
+                    'Comunicação clara e objetiva: evitar jargões, gírias e gerundismo (-2 pts).',
+                    'Tom de voz e ritmo: amigável, respeitoso e sem estilo mecanizado (-2 pts).',
+                    'Empatia e escuta ativa: não interromper nem minimizar o relato (-2 pts).',
+                    'Tempo de resposta: atendimento ágil sem pausas acima de 30 segundos (-2 pts).'
+                  ]
+                }}
+              />
+              <QualityAlertBox
+                alert={{
+                  title: 'Termos Técnicos (NCB) & Postura (NCG)',
+                  badge: 'NCB 40 / NCG 100',
+                  type: 'critical',
+                  pointsDeduction: 'NCB (-40 pts) | NCG (100 - Zera a ligação)',
+                  items: [
+                    'NCB · Termos Técnicos (Peso 40): PROIBIDO usar termos internos ("Você recebeu boletagem", "O sistema não permite", "O sistema bloqueou").',
+                    'NCG · Postura & Ofensas (Peso 100): nunca desligar na cara, ser ríspido/irônico, interromper bruscamente ou ofender.',
+                    'NCG · Garantias Indevidas (Peso 100): não prometer prazos menores, aumento de limite ou condições fora da alçada.'
+                  ]
+                }}
+              />
             </div>
           </div>
 
@@ -699,7 +760,7 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
             {selectedObjection && (
               <div className="mt-5 p-5 rounded-xl border border-blue-200 bg-blue-50/30 grid grid-cols-1 lg:grid-cols-12 gap-5 animate-in fade-in duration-150">
                 <div className="lg:col-span-8">
-                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <div className="flex items-center gap-2 mb-2">
                     <span className="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full">
                       Cenário Ativo: {selectedObjection.title}
                     </span>
@@ -751,17 +812,29 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                   onCopySuccess={() => onToast('Fala de sanções copiada!')}
                 />
               </div>
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-4 space-y-3">
                 <QualityAlertBox
                   alert={{
-                    title: 'Sanções no Insucesso',
-                    badge: '-11 Pts',
+                    title: 'Sanções & Canais no Insucesso',
+                    badge: '-12 Pts Total',
                     type: 'critical',
-                    pointsDeduction: '-11 pontos se omitir sanções',
+                    pointsDeduction: '-10 pts (Sanções) + -2 pts (Canais)',
                     items: [
-                      'OBRIGATÓRIO NO INSUCESSO: Comunicar sanções mesmo quando o cliente NÃO fechar acordo.',
-                      'Repassar canais e horários de atendimento (-2 pts se omitir).',
-                      'Tabulação correta: SEM PREVISÃO DE PAGAMENTO.'
+                      'OBRIGATÓRIO NO INSUCESSO (-10 pts): Informar juros e multas, ligações diárias, honorários, restrição no nome, alienação, possível ajuizamento e perda da campanha de desconto.',
+                      'Informar canais e horários (-2 pts): 0800 056 2410, WhatsApp (11) 3185-8052, Seg-Sex 08:00 às 20:00 e Sábado 08:00 às 14:00.',
+                      'Devolução Amigável (-10 pts): Ofertar com vantagens se não houver previsão.'
+                    ]
+                  }}
+                />
+                <QualityAlertBox
+                  alert={{
+                    title: 'Tabulação Correta (NCG)',
+                    badge: 'NCG (100)',
+                    type: 'critical',
+                    pointsDeduction: 'Zera a ligação se tabular errado',
+                    items: [
+                      'Tabular corretamente conforme o resultado (ex: Cód. 743 Sem Previsão de Pagamento).',
+                      'Preencher todos os campos obrigatórios antes de finalizar.'
                     ]
                   }}
                 />
@@ -797,14 +870,14 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
               <div className="lg:col-span-4">
                 <QualityAlertBox
                   alert={{
-                    title: 'Dados do Acordo',
+                    title: 'Dados da Negociação',
                     badge: '-5 Pts',
                     type: 'warning',
-                    pointsDeduction: '-5 pontos por omissão',
+                    pointsDeduction: '-5 pontos por omissão em acordo fechado',
                     items: [
                       'Verbalizar valor acordado em reais.',
-                      'Verbalizar vencimento (dia e mês).',
-                      'Verbalizar canal de envio do boleto (WhatsApp ou E-mail).'
+                      'Verbalizar vencimento (dia/mês).',
+                      'Verbalizar canal pelo qual será disponibilizado o boleto (WhatsApp ou E-mail).'
                     ]
                   }}
                 />
@@ -836,17 +909,16 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
               <div className="lg:col-span-4">
                 <QualityAlertBox
                   alert={{
-                    title: 'Alerta Antifraude',
-                    badge: '-11 Pts',
+                    title: 'Antifraude Obrigatório',
+                    badge: '-10 Pts',
                     type: 'critical',
-                    pointsDeduction: '-11 pontos se omitir',
+                    pointsDeduction: '-10 pontos se omitir itens antifraude',
                     items: [
-                      'Senha = CPF/CNPJ completo sem pontuação.',
-                      'Beneficiário = BANCO GM S/A.',
-                      'Emissor = Banco Itaú.',
-                      'Início = 34191 / Final = Valor em reais.',
-                      'NÃO aceitamos Pix ou TED!',
-                      'Aplicável em Sucesso e Insucesso.'
+                      'Banco emissor: Banco Itaú.',
+                      'Código de barras inicial: 34191 (final = valor em reais).',
+                      'Banco Beneficiário: exclusivamente BANCO GM S/A.',
+                      'Dados pessoais: Senha do PDF = CPF/CNPJ completo sem pontuação.',
+                      'NÃO aceitamos Pix ou TED! (Aplicável em Sucesso e Insucesso).'
                     ]
                   }}
                 />
@@ -874,15 +946,28 @@ export const ScriptLinearView: React.FC<ScriptLinearViewProps> = ({
                   onCopySuccess={() => onToast('Fala final copiada!')}
                 />
               </div>
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-4 space-y-3">
                 <QualityAlertBox
                   alert={{
                     title: 'Sanções e Canais',
-                    badge: '-13 Pts Total',
+                    badge: '-12 Pts Total',
                     type: 'warning',
+                    pointsDeduction: '-10 pts (Sanções) + -2 pts (Canais)',
                     items: [
-                      'Sanções por Atraso: alertar sobre perda do desconto, juros e ajuizamento (-11 pts).',
-                      'Canais & Horários: 0800, WhatsApp e horário (08h às 20h / sáb 08h às 14h). Omitir custa -2 pts.'
+                      'Sanções pelo não pagamento (-10 pts): juros e multas, ligações diárias, honorários, restrição no nome, alienação, possível ajuizamento e perda da campanha de desconto (Sucesso e Insucesso).',
+                      'Canais & Horários (-2 pts): informar 0800 056 2410, WhatsApp (11) 3185-8052, segunda a sexta das 08:00 às 20:00 e sábado das 08:00 às 14:00.'
+                    ]
+                  }}
+                />
+                <QualityAlertBox
+                  alert={{
+                    title: 'Tabulação Correta (NCG)',
+                    badge: 'NCG (100)',
+                    type: 'critical',
+                    pointsDeduction: 'Zera a ligação se tabular errado',
+                    items: [
+                      'Registrar corretamente o tipo e resultado da ligação (ex: Cód. 1549 Promessa de Pagamento).',
+                      'Preencher todos os campos obrigatórios e manter coerência com o que foi tratado.'
                     ]
                   }}
                 />

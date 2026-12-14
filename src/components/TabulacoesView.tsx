@@ -29,6 +29,7 @@ import {
   Globe,
   HelpCircle
 } from 'lucide-react';
+import { normalizeText } from '../utils/search';
 import { TABULACOES_DATA } from '../data/guideData';
 
 export const TabulacoesView: React.FC = () => {
@@ -37,10 +38,10 @@ export const TabulacoesView: React.FC = () => {
 
   const filteredTabs = TABULACOES_DATA.filter(tab => {
     const matchesQuery =
-      tab.codigo.toLowerCase().includes(filterQuery.toLowerCase()) ||
-      tab.nome.toLowerCase().includes(filterQuery.toLowerCase()) ||
-      (tab.observacao && tab.observacao.toLowerCase().includes(filterQuery.toLowerCase())) ||
-      tab.quandoUsar.toLowerCase().includes(filterQuery.toLowerCase());
+      normalizeText(tab.codigo).includes(normalizeText(filterQuery.trim())) ||
+      normalizeText(tab.nome).includes(normalizeText(filterQuery.trim())) ||
+      (tab.observacao && normalizeText(tab.observacao).includes(normalizeText(filterQuery.trim()))) ||
+      normalizeText(tab.quandoUsar).includes(normalizeText(filterQuery.trim()));
     
     if (showOnlyNCG) {
       return matchesQuery && tab.riscoNCG;
@@ -101,6 +102,7 @@ export const TabulacoesView: React.FC = () => {
               value={filterQuery}
               onChange={(e) => setFilterQuery(e.target.value)}
               placeholder="Filtrar por código (ex: 508, 6, 424) ou nome..."
+              aria-label="Filtrar tabulações por código ou nome"
               className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400 bg-slate-50/50"
             />
           </div>

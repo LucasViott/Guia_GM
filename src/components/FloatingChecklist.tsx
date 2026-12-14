@@ -18,6 +18,7 @@ export interface ChecklistItem {
   texto: string;
   peso: string;
   isNCG?: boolean;
+  isNCB?: boolean;
 }
 
 export const ATENDIMENTO_CHECKLIST_DATA: ChecklistItem[] = [
@@ -25,101 +26,119 @@ export const ATENDIMENTO_CHECKLIST_DATA: ChecklistItem[] = [
   {
     id: 'ck_identificacao',
     etapa: '1. Abertura',
-    texto: 'Falar 1º nome, Bulgarelli Advogados e em nome da GM Financial',
-    peso: '-2 pts cada'
+    texto: 'Falar 1º nome, Bulgarelli Advogados e separar o credor GM Financial',
+    peso: '-1 pt cada'
   },
   {
-    id: 'ck_gravada',
+    id: 'ck_nome_gravada',
     etapa: '1. Abertura',
-    texto: 'Avisar que o contato está sendo gravado e monitorado',
-    peso: '-2 pts'
+    texto: 'Confirmar nome completo do cliente/responsável e avisar que o contato é gravado',
+    peso: '-1 pt cada'
   },
   {
     id: 'ck_positiva',
     etapa: '1. Abertura',
-    texto: 'Confirmação Positiva: 6 dígitos CPF/CNPJ + 1 pergunta do veículo',
-    peso: 'NCG (Zera: 0)',
+    texto: 'Confirmação Positiva: 6 dígitos CPF/CNPJ + pergunta de segurança do veículo',
+    peso: 'NCG (100)',
     isNCG: true
   },
   {
     id: 'ck_cadastro',
     etapa: '1. Abertura',
-    texto: 'Atualizar cadastro: Telefone/WhatsApp e E-mail (Endereço é facultativo)',
-    peso: '-2 pts'
+    texto: 'Confirmar telefone e e-mail de contato do cliente durante o atendimento',
+    peso: '-1 pt'
   },
 
   // ETAPA 2: DÉBITO
   {
     id: 'ck_parcelas',
     etapa: '2. Débito',
-    texto: 'Verbalizar número(s) da(s) parcela(s) vencida(s)',
+    texto: 'Verbalizar qual(is) a(s) parcela(s) em aberto',
     peso: '-2 pts'
   },
   {
     id: 'ck_dias_atraso',
     etapa: '2. Débito',
-    texto: 'Informar dia/mês do vencimento mais antigo e total de dias em atraso',
+    texto: 'Informar dia/mês do vencimento da parcela mais antiga e total de dias em atraso',
     peso: '-2 pts'
   },
   {
     id: 'ck_valor_atualizado',
     etapa: '2. Débito',
-    texto: 'Verbalizar o valor total atualizado com juros diários e encargos',
-    peso: '-3 pts'
+    texto: 'Informar o valor da dívida atualizada',
+    peso: '-2 pts'
   },
 
   // ETAPA 3: NEGOCIAÇÃO
   {
     id: 'ck_sondagem',
     etapa: '3. Negociação',
-    texto: 'Sondagem Assertiva: Investigar o real motivo da inadimplência',
-    peso: '-16 pts',
-    isNCG: false
+    texto: 'Sondar o motivo da inadimplência com perguntas assertivas',
+    peso: '-12 pts'
   },
   {
     id: 'ck_alternativas',
     etapa: '3. Negociação',
-    texto: 'Explorar alternativas viáveis (Quita+ 21x, prorrogação, devolução amigável)',
-    peso: '-16 pts'
+    texto: 'Explorar opções de negociação (Atualização, Parcial, Quita+, Extensão, Renegociação)',
+    peso: '-12 pts'
   },
   {
     id: 'ck_desconto',
     etapa: '3. Negociação',
-    texto: 'Desconto Progressivo: Conceder apenas mediante contrapartida de data do cliente',
+    texto: 'Desconto Progressivo: ofertar valor com desconto após objeção ou sem fechamento',
     peso: '-12 pts'
+  },
+  {
+    id: 'ck_devolucao_amigavel',
+    etapa: '3. Negociação',
+    texto: 'Oferta de Devolução Amigável com explicação de vantagens (se sem previsão)',
+    peso: '-10 pts'
+  },
+  {
+    id: 'ck_urgencia_boleto',
+    etapa: '3. Negociação',
+    texto: 'Urgência no pagamento: ofertar envio imediato ("Posso enviar o boleto para hoje?")',
+    peso: '-8 pts'
   },
 
   // ETAPA 4: FECHAMENTO
   {
     id: 'ck_fechamento_dados',
     etapa: '4. Fechamento',
-    texto: 'Confirmar dados acordados: Valor em R$, data do vencimento e canal (WhatsApp/E-mail)',
+    texto: 'Dados da negociação (se acordo): Valor acordado, vencimento (dia/mês) e canal do boleto',
     peso: '-5 pts'
   },
   {
     id: 'ck_antifraude',
     etapa: '4. Fechamento',
-    texto: 'Antifraude: Senha CPF, Beneficiário Banco GM S/A, Itaú 34191 e SEM Pix/TED',
-    peso: '-11 pts'
+    texto: 'Antifraude: Banco emissor, código 34191, Banco Beneficiário e dados pessoais',
+    peso: '-10 pts'
   },
   {
     id: 'ck_sancoes',
     etapa: '4. Fechamento',
-    texto: 'Sanções Contratuais: Juros 0,433% a.d., Serasa/SPC e risco de busca e apreensão',
-    peso: '-11 pts'
+    texto: 'Sanções (Sucesso e Insucesso): juros, ligações, restrição, alienação, ajuizamento e perda de desconto',
+    peso: '-10 pts'
   },
   {
     id: 'ck_canais',
     etapa: '4. Fechamento',
-    texto: 'Informar 0800 056 2410, WhatsApp e horário (Seg-Sex 8-20h / Sáb 8-14h)',
+    texto: 'Informar 0800 056 2410, WhatsApp e horário (Seg-Sex 08h-20h / Sáb 08h-14h)',
     peso: '-2 pts'
   },
   {
     id: 'ck_tabulacao',
     etapa: '4. Fechamento',
-    texto: 'Tabulação correta no discador/CRM (Nunca usar 508 se confirmou dados)',
-    peso: 'NCG (Zera: 0)',
+    texto: 'Tabulação correta no sistema e preenchimento de todos os campos obrigatórios',
+    peso: 'NCG (100)',
     isNCG: true
+  },
+  {
+    id: 'ck_ncb_termos',
+    etapa: '4. Fechamento',
+    texto: 'Evitar termos técnicos internos ("boletagem", "sistema não permite/bloqueou")',
+    peso: 'NCB (40)',
+    isNCB: true
   }
 ];
 
@@ -162,7 +181,7 @@ export const FloatingChecklist: React.FC<FloatingChecklistProps> = ({
   };
 
   const total = ATENDIMENTO_CHECKLIST_DATA.length;
-  const completed = Object.values(checkedItems).filter(Boolean).length;
+  const completed = ATENDIMENTO_CHECKLIST_DATA.filter(it => !!checkedItems[it.id]).length;
   const percentage = Math.round((completed / total) * 100);
 
   // Group by etapa
@@ -233,6 +252,7 @@ export const FloatingChecklist: React.FC<FloatingChecklistProps> = ({
                 onClick={handleReset}
                 className="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
                 title="Limpar todas as marcações para nova ligação"
+                aria-label="Limpar todas as marcações do checklist"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -240,6 +260,7 @@ export const FloatingChecklist: React.FC<FloatingChecklistProps> = ({
                 onClick={onClose}
                 className="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
                 title="Fechar checklist"
+                aria-label="Fechar checklist"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -310,6 +331,11 @@ export const FloatingChecklist: React.FC<FloatingChecklistProps> = ({
                               {item.isNCG ? (
                                 <span className="text-[10px] font-bold text-red-700 bg-red-100 px-1.5 py-0.2 rounded flex items-center gap-0.5">
                                   <ShieldAlert className="w-3 h-3" />
+                                  <span>{item.peso}</span>
+                                </span>
+                              ) : item.isNCB ? (
+                                <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded flex items-center gap-0.5">
+                                  <AlertTriangle className="w-3 h-3" />
                                   <span>{item.peso}</span>
                                 </span>
                               ) : (

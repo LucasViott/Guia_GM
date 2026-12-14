@@ -54,6 +54,7 @@ export const OperationalMuralModal: React.FC<OperationalMuralModalProps> = ({
             onClick={onClose}
             className="w-8 h-8 rounded-full flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors"
             title="Fechar mural (Esc)"
+            aria-label="Fechar mural"
           >
             <X className="w-4 h-4" />
           </button>
@@ -99,7 +100,7 @@ export const OperationalMuralModal: React.FC<OperationalMuralModalProps> = ({
             </div>
             <div>
               <strong className="text-blue-900">3. Comunicação das Sanções no Insucesso:</strong>{' '}
-              Mesmo quando o cliente recusar todas as propostas, a leitura das sanções (juros 0,433% ao dia, Serasa e ajuizamento/busca e apreensão) é obrigatória (-11 pts se omitir).
+              Mesmo quando o cliente recusar todas as propostas, a leitura das sanções (juros 0,433% ao dia, Serasa e ajuizamento/busca e apreensão) é obrigatória (-10 pts se omitir).
             </div>
             <div>
               <strong className="text-blue-900">4. Desconto Progressivo:</strong>{' '}
